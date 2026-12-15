@@ -53,6 +53,12 @@ if (
   throw new Error('APP_DOMAIN y CORS_ORIGIN deben usar HTTPS en producción.');
 }
 
+// El sistema de archivos de las funciones de Vercel es de solo lectura.
+// /tmp es el único espacio escribible y se limpia entre instancias.
+const storagePath = process.env.VERCEL
+  ? '/tmp/loyalty-uploads'
+  : path.resolve(path.resolve(__dirname, '../../../../'), process.env.STORAGE_PATH ?? './uploads');
+
 export const env = {
   NODE_ENV: nodeEnv,
   PORT: Number(process.env.PORT ?? 3000),
@@ -66,8 +72,5 @@ export const env = {
   APP_DOMAIN: appDomain,
   CORS_ORIGIN: corsOrigin,
   STORAGE_TYPE: process.env.STORAGE_TYPE ?? 'local',
-  STORAGE_PATH: path.resolve(
-    path.resolve(__dirname, '../../../../'),
-    process.env.STORAGE_PATH ?? './uploads',
-  ),
+  STORAGE_PATH: storagePath,
 } as const;
