@@ -5,6 +5,7 @@ import type { JwtPayload, LoginResponse, RolUsuario } from '@loyalty/shared';
 import {
   ACCESS_TOKEN_TTL_SECONDS,
   ACCOUNT_LOCK_TTL_SECONDS,
+  MAX_LOGIN_ATTEMPTS,
   REFRESH_TOKEN_TTL_DAYS,
 } from '@loyalty/shared';
 import { db } from '../../db/index.js';
@@ -165,21 +166,15 @@ export async function loginUsuario(
     if (attempts === 1) {
       await redis.expire(fKey, ACCOUNT_LOCK_TTL_SECONDS);
     }
-    if (attempts >= 8) {
-      const lockLevelKey = `auth:lock-level:${input.username.toLowerCase()}`;
-      const level = await redis.incr(lockLevelKey);
-      await redis.expire(lockLevelKey, 86_400 * 2);
-      const lockDurations = [60, 180, 300, 600, 3600, 86400];
-      const lockSeconds = lockDurations[Math.min(level - 1, lockDurations.length - 1)] ?? 86400;
-      await redis.set(bKey, '1', 'EX', lockSeconds);
+    if (attempts >= MAX_LOGIN_ATTEMPTS) {
+      await redis.set(bKey, '1', 'EX', ACCOUNT_LOCK_TTL_SECONDS);
       await redis.del(fKey);
-  await redis.del(`auth:lock-level:${input.username.toLowerCase()}`);
       throw new AppError(
         429,
-        `Cuenta bloqueada temporalmente. Intenta de nuevo en ${lockSeconds} segundos.`,
+        `Cuenta bloqueada temporalmente. Intenta de nuevo en ${ACCOUNT_LOCK_TTL_SECONDS} segundos.`,
         {
           code: 'ACCOUNT_LOCKED',
-          fields: { retryAfterSeconds: String(lockSeconds) },
+          fields: { retryAfterSeconds: String(ACCOUNT_LOCK_TTL_SECONDS) },
         },
       );
     }

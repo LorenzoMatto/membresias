@@ -240,7 +240,13 @@ describe('Loyalty Platform — Tests de Integración', () => {
     const identOk = await app.inject({
       method: 'POST',
       url: '/public/cliente/identificar',
-      payload: { slug: comJson.comercio.slug, telefono: '1199001122', nombre: 'Carlos Test' },
+      payload: {
+        slug: comJson.comercio.slug,
+        telefono: '1199001122',
+        nombre: 'Carlos Test',
+        pin: '1234',
+        modo: 'registro',
+      },
     });
     expect(identOk.statusCode).toBe(201);
     const { tarjetaToken, cliente } = identOk.json<{

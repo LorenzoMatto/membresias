@@ -13,6 +13,7 @@
     "lint": "eslint . --ext ts,tsx"
   },
   "dependencies": {
+    "@loyalty/shared": "file:../../packages/shared",
     "jsqr": "^1.4.0",
     "lucide-react": "^1.90.0",
     "react": "^19.1.0",
