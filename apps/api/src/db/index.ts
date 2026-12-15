@@ -17,6 +17,8 @@ export const sql = postgres(connectionString, {
   max: 10, // Pool de 10 conexiones máximas
   idle_timeout: 20, // Cierra conexión inactiva después de 20 segundos
   connect_timeout: 10, // Timeout de conexión 10 segundos
+  // Required by Supabase shared pooler (port 6543).
+  prepare: false,
 });
 
 /**
