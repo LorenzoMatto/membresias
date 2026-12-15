@@ -1,0 +1,38 @@
+{
+  "name": "loyalty-platform",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:pwa": "npm run dev --workspace=apps/pwa",
+    "dev:panel-comercio": "npm run dev --workspace=apps/panel-comercio",
+    "dev:panel-admin": "npm run dev --workspace=apps/panel-admin",
+    "dev": "npm run dev:api & npm run dev:pwa & npm run dev:panel-comercio & npm run dev:panel-admin",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "lint:workspaces": "npm run lint --workspaces --if-present",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "setup:local": "node scripts/configurar-local.mjs",
+    "secrets:rotate": "node scripts/rotate-secrets.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
+    "typescript-eslint": "^8.75.0"
+  }
+}
