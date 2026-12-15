@@ -23,6 +23,7 @@ import {
 } from 'lucide-react';
 import { formatFechaHora } from '@loyalty/shared';
 import {
+  apiAssetUrl,
   obtenerTarjetaPorToken,
   rasparPremioCasilla,
   regenerarQrPersonal,
@@ -493,7 +494,7 @@ export function TarjetaPage() {
         <div className="loyalty-card-top">
           <div className="brand-header">
             {tarjeta.logoComercio ? (
-              <img src={tarjeta.logoComercio} alt={tarjeta.nombreComercio} className="brand-logo" />
+              <img src={apiAssetUrl(tarjeta.logoComercio)} alt={tarjeta.nombreComercio} className="brand-logo" />
             ) : (
               <div
                 className="brand-logo-placeholder"
@@ -567,7 +568,7 @@ export function TarjetaPage() {
               >
                 {filled ? (
                   tarjeta.usarLogoComoSello && tarjeta.logoComercio ? (
-                    <img src={tarjeta.logoComercio} alt="Sello" className="stamp-logo-img" />
+                    <img src={apiAssetUrl(tarjeta.logoComercio)} alt="Sello" className="stamp-logo-img" />
                   ) : (
                     <Sparkles size={18} />
                   )

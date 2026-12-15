@@ -37,6 +37,7 @@ function requiredSecret(name: string): string {
 
 const nodeEnv = process.env.NODE_ENV ?? 'development';
 const appDomain = requiredEnv('APP_DOMAIN');
+const cookieSameSite = process.env.COOKIE_SAME_SITE ?? 'strict';
 const corsOrigin = requiredEnv('CORS_ORIGIN')
   .split(',')
   .map((origin) => origin.trim())
@@ -44,6 +45,10 @@ const corsOrigin = requiredEnv('CORS_ORIGIN')
 
 if (corsOrigin.length === 0) {
   throw new Error('CORS_ORIGIN debe contener al menos un origen.');
+}
+
+if (!['strict', 'lax', 'none'].includes(cookieSameSite)) {
+  throw new Error('COOKIE_SAME_SITE debe ser "strict", "lax" o "none".');
 }
 
 if (
@@ -71,6 +76,10 @@ export const env = {
   QR_TOKEN_SECRET: requiredSecret('QR_TOKEN_SECRET'),
   APP_DOMAIN: appDomain,
   CORS_ORIGIN: corsOrigin,
+  // Los paneles y la API se publican en dominios distintos (Vercel/Railway).
+  // En ese caso Railway debe recibir COOKIE_SAME_SITE=none para permitir renovar
+  // la sesi\u00f3n desde los paneles. Con un dominio propio compartido se puede usar strict.
+  COOKIE_SAME_SITE: cookieSameSite as 'strict' | 'lax' | 'none',
   STORAGE_TYPE: process.env.STORAGE_TYPE ?? 'local',
   STORAGE_PATH: storagePath,
 } as const;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Download, FileText, Gift, Image, Plus, Save, Sparkles, Store, Trash2 } from 'lucide-react';
 import type { PremioCasilla, VisibilidadPremios } from '@loyalty/shared';
-import { apiRequest, downloadProtectedFile } from '../api';
+import { apiAssetUrl, apiRequest, downloadProtectedFile } from '../api';
 import { ToastNotification } from '../components/ToastNotification';
 
 interface ProgramaResponse {
@@ -524,7 +524,7 @@ export function ProgramaView({ esAdmin }: { esAdmin: boolean }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
                 {logoUrl ? (
                   <img
-                    src={logoUrl}
+                    src={apiAssetUrl(logoUrl)}
                     alt="Logo"
                     style={{ width: 48, height: 48, borderRadius: 12, objectFit: 'cover' }}
                   />
@@ -587,7 +587,7 @@ export function ProgramaView({ esAdmin }: { esAdmin: boolean }) {
                       {filled ? (
                         usarLogoComoSello && logoUrl ? (
                           <img
-                            src={logoUrl}
+                            src={apiAssetUrl(logoUrl)}
                             alt="Sello"
                             style={{
                               width: '72%',

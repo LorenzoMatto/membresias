@@ -6,6 +6,12 @@ import type {
 
 const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
 
+/** Convierte rutas de archivos devueltas por la API en URLs utilizables en Vercel. */
+export function apiAssetUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE.replace(/\/$/, '')}${path}`;
+}
+
 export interface ComercioPublicoResponse {
   disponible: boolean;
   mensaje: string | null;

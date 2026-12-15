@@ -34,7 +34,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
 
     reply.setCookie(REFRESH_COOKIE_NAME, refreshToken, {
       httpOnly: true,
-      sameSite: 'strict',
+      sameSite: env.COOKIE_SAME_SITE,
       secure: env.NODE_ENV === 'production',
       path: '/',
       maxAge: REFRESH_TOKEN_TTL_DAYS * 86_400,
@@ -48,7 +48,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     const { response, refreshToken } = await refreshAccessToken(app, token);
     reply.setCookie(REFRESH_COOKIE_NAME, refreshToken, {
       httpOnly: true,
-      sameSite: 'strict',
+      sameSite: env.COOKIE_SAME_SITE,
       secure: env.NODE_ENV === 'production',
       path: '/',
       maxAge: REFRESH_TOKEN_TTL_DAYS * 86_400,

@@ -2,6 +2,12 @@ import type { LoginResponse } from '@loyalty/shared';
 
 const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
 
+/** Convierte rutas de archivos devueltas por la API en URLs utilizables en Vercel. */
+export function apiAssetUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE.replace(/\/$/, '')}${path}`;
+}
+
 let accessToken: string | null = null;
 
 export function setAccessToken(token: string | null): void {
