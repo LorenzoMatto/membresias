@@ -11,4 +11,6 @@ ENV PORT=3000
 
 EXPOSE 3000
 
-CMD ["node", "apps/api/dist/index.js"]
+# Railway inicia una sola r\u00e9plica de la API. Aplicar las migraciones aqu\u00ed evita
+# publicar una versi\u00f3n que dependa de tablas todav\u00eda inexistentes en Supabase.
+CMD ["sh", "-c", "npm run db:migrate --workspace=@loyalty/api && node apps/api/dist/index.js"]
