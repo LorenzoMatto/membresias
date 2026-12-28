@@ -233,10 +233,6 @@ export default function App() {
               <summary>¿Tiene costo para los clientes?</summary>
               <p>No. Registrarse y juntar sellos es totalmente gratis.</p>
             </details>
-            <details className="faq-item">
-              <summary>¿Qué pasa si olvido mi PIN?</summary>
-              <p>Puedes pedir ayuda en el comercio donde te registraste para restablecerlo.</p>
-            </details>
           </div>
         </section>
       </main>
