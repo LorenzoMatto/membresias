@@ -111,9 +111,11 @@ export function HomePage() {
   return (
     <main
       style={{
+        width: '100vw',
+        marginLeft: 'calc(50% - 50vw)',
         minHeight: '100vh',
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
         overflowX: 'hidden',
       }}
     >
