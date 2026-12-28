@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Eye, EyeOff, Lock, LogIn, Store } from 'lucide-react';
+import { Crown, Eye, EyeOff, Lock, LogIn, Store } from 'lucide-react';
 import type { LoginResponse } from '@loyalty/shared';
 import { ApiError, loginComercio } from '../api';
 
@@ -56,19 +56,75 @@ export function LoginView({ onSuccess }: Props) {
   }
 
   return (
-    <div className="login-wrapper">
-      <div className="login-card">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
-          <div className="brand-icon">
-            <Store size={22} />
-          </div>
+    <div className="login-wrapper" style={{ padding: '24px 16px' }}>
+      <div
+        className="login-card"
+        style={{
+          width: 'min(860px, 100%)',
+          padding: 0,
+          overflow: 'hidden',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+        }}
+      >
+        <div
+          style={{
+            background: '#f3f8f5',
+            padding: '36px 32px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            borderRight: '1px solid var(--border-color, #e2ece7)',
+            position: 'relative',
+          }}
+        >
           <div>
-            <h1 style={{ fontSize: '1.35rem' }}>Panel de Comercio</h1>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
-              Ingresa con tu usuario y contraseña
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
+              <div
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 12,
+                  background: '#174D3D',
+                  color: '#ffffff',
+                  display: 'grid',
+                  placeItems: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <Crown size={22} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '1.25rem', color: '#174D3D', letterSpacing: '-0.01em' }}>
+                  EL CLUB
+                </div>
+                <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#4b635b', letterSpacing: '0.06em' }}>
+                  PLATAFORMA DE FIDELIZACIÓN DIGITAL
+                </div>
+              </div>
+            </div>
+
+            <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#0f2922', lineHeight: 1.2, marginBottom: 12 }}>
+              Bienvenido de nuevo
+            </h2>
+            <p style={{ color: '#4b635b', fontSize: '0.95rem', lineHeight: 1.55 }}>
+              Accedé a tu panel de comercio y gestioná tus tarjetas de fidelidad, clientes, beneficios y reportes.
             </p>
           </div>
         </div>
+
+        <div style={{ padding: '36px 32px', background: '#ffffff' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
+            <div className="brand-icon">
+              <Store size={22} />
+            </div>
+            <div>
+              <h1 style={{ fontSize: '1.35rem' }}>Panel de Comercio</h1>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
+                Ingresá con tu usuario y contraseña para acceder a tu panel.
+              </p>
+            </div>
+          </div>
 
         <form
           onSubmit={(e) => void handleSubmit(e)}
@@ -133,6 +189,7 @@ export function LoginView({ onSuccess }: Props) {
             {loading ? 'Verificando...' : 'Ingresar al panel'}
           </button>
         </form>
+        </div>
       </div>
     </div>
   );

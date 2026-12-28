@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { KeyRound, LogIn, Phone, User, UserPlus } from 'lucide-react';
+import { Crown, KeyRound, LogIn, Phone, User, UserPlus } from 'lucide-react';
 import { iniciarSesionCuenta, misTarjetas, registrarCuenta, type CuentaSesion } from '../api';
 
 const SESSION_KEY = 'loyalty_customer_session';
@@ -109,17 +109,71 @@ export function HomePage() {
     );
 
   return (
-    <main className="pwa-shell">
-      <section className="glass-panel">
-        <div className="brand-header account-home-header">
-          <div className="brand-logo-placeholder">✦</div>
+    <main className="pwa-shell" style={{ maxWidth: 880 }}>
+      <section
+        className="glass-panel"
+        style={{
+          padding: 0,
+          overflow: 'hidden',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+        }}
+      >
+        <div
+          style={{
+            background: '#f3f8f5',
+            padding: '32px 28px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+            borderRight: '1px solid #e2ece7',
+          }}
+        >
           <div>
-            <h1>Mi tarjeta digital</h1>
-            <p style={{ color: 'var(--text-secondary)' }}>
-              Consulta tus tarjetas y cupones desde cualquier lugar.
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
+              <div
+                style={{
+                  width: 42,
+                  height: 42,
+                  borderRadius: 12,
+                  background: '#174D3D',
+                  color: '#ffffff',
+                  display: 'grid',
+                  placeItems: 'center',
+                  flexShrink: 0,
+                }}
+              >
+                <Crown size={20} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '1.2rem', color: '#174D3D', letterSpacing: '-0.01em' }}>
+                  EL CLUB
+                </div>
+                <div style={{ fontSize: '0.66rem', fontWeight: 700, color: '#4b635b', letterSpacing: '0.06em' }}>
+                  PLATAFORMA DE FIDELIZACIÓN DIGITAL
+                </div>
+              </div>
+            </div>
+
+            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f2922', lineHeight: 1.2, marginBottom: 10 }}>
+              Bienvenido de nuevo
+            </h2>
+            <p style={{ color: '#4b635b', fontSize: '0.92rem', lineHeight: 1.55 }}>
+              Accedé a tu tarjeta digital y consultá tus sellos, cupones y premios en todos tus comercios.
             </p>
           </div>
         </div>
+
+        <div style={{ padding: '28px 24px' }}>
+          <div className="brand-header account-home-header">
+            <div className="brand-logo-placeholder">✦</div>
+            <div>
+              <h1>Mi tarjeta digital</h1>
+              <p style={{ color: 'var(--text-secondary)' }}>
+                Consulta tus tarjetas y cupones desde cualquier lugar.
+              </p>
+            </div>
+          </div>
         <div className="access-context" style={{ marginTop: 22 }}>
           <>{registro ? <UserPlus size={18} /> : <LogIn size={18} />}</>
           <div>
@@ -229,6 +283,7 @@ export function HomePage() {
         >
           {registro ? 'Ya tengo cuenta' : 'Crear una cuenta nueva'}
         </button>
+        </div>
       </section>
 
       {verPoliticas && (
