@@ -14,6 +14,7 @@ export default function App() {
   const [clave, setClave] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [accesoAbierto, setAccesoAbierto] = useState(false);
   const [contactoAbierto, setContactoAbierto] = useState(false);
   const [contactoNombre, setContactoNombre] = useState('');
   const [contactoCorreo, setContactoCorreo] = useState('');
@@ -86,9 +87,13 @@ export default function App() {
             </span>
             <span>EL CLUB</span>
           </a>
-          <a href="#acceso-central" className="btn btn-outline">
+          <button
+            type="button"
+            className="btn btn-outline"
+            onClick={() => setAccesoAbierto(true)}
+          >
             Ingresar
-          </a>
+          </button>
         </div>
       </header>
 
@@ -96,12 +101,36 @@ export default function App() {
         <section id="inicio" className="hero">
           <div className="hero-copy">
             <h1>Tu tarjeta de sellos, en el celular</h1>
-            <p>
+            <p style={{ marginBottom: accesoAbierto ? 0 : 20 }}>
               Acumula sellos en tus comercios favoritos y canjea premios sin descargar nada.
             </p>
+            {!accesoAbierto && (
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setAccesoAbierto(true)}
+              >
+                Ingresar
+              </button>
+            )}
           </div>
 
-          <div id="acceso-central" className="form-card">
+          {accesoAbierto && (
+            <div id="acceso-central" className="form-card">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
+                <strong style={{ fontSize: '0.98rem' }}>¿Cómo quieres ingresar?</strong>
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  style={{ minHeight: 36, padding: '4px 10px' }}
+                  onClick={() => {
+                    setAccesoAbierto(false);
+                    setError(null);
+                  }}
+                >
+                  Cerrar
+                </button>
+              </div>
             <div className="tabs" role="tablist" aria-label="Tipo de cuenta">
               <button
                 type="button"
@@ -205,7 +234,8 @@ export default function App() {
                 </button>
               )}
             </form>
-          </div>
+            </div>
+          )}
         </section>
 
         <section id="como-funciona" className="section">
