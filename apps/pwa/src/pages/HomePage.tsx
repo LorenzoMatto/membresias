@@ -109,62 +109,68 @@ export function HomePage() {
     );
 
   return (
-    <main className="pwa-shell" style={{ maxWidth: 880 }}>
-      <section
-        className="glass-panel"
+    <main
+      style={{
+        minHeight: '100vh',
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+        overflowX: 'hidden',
+      }}
+    >
+      <div
         style={{
-          padding: 0,
-          overflow: 'hidden',
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+          background: '#174D3D',
+          color: '#ffffff',
+          padding: '40px 32px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'center',
         }}
       >
-        <div
+        <div style={{ maxWidth: 380, margin: '0 auto', width: '100%' }}>
+          <div
+            style={{
+              width: 48,
+              height: 48,
+              borderRadius: 12,
+              background: 'rgba(255, 255, 255, 0.14)',
+              color: '#ffffff',
+              display: 'grid',
+              placeItems: 'center',
+              marginBottom: 24,
+            }}
+          >
+            <Crown size={24} />
+          </div>
+          <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.4rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 14, color: '#ffffff' }}>
+            ¡Bienvenido de nuevo!
+          </h2>
+          <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '1rem', lineHeight: 1.55 }}>
+            Tus tarjetas, sellos y premios te esperan aquí.
+          </p>
+        </div>
+      </div>
+
+      <div
+        style={{
+          background: '#f5faf7',
+          padding: '32px 20px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <section
+          className="glass-panel"
           style={{
-            background: '#f3f8f5',
-            padding: '32px 28px',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            borderRight: '1px solid #e2ece7',
+            width: 'min(420px, 100%)',
+            background: '#ffffff',
+            border: '1px solid #d7e7df',
+            borderRadius: 14,
+            padding: '28px 24px',
+            boxShadow: 'none',
           }}
         >
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28 }}>
-              <div
-                style={{
-                  width: 42,
-                  height: 42,
-                  borderRadius: 12,
-                  background: '#174D3D',
-                  color: '#ffffff',
-                  display: 'grid',
-                  placeItems: 'center',
-                  flexShrink: 0,
-                }}
-              >
-                <Crown size={20} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 800, fontSize: '1.2rem', color: '#174D3D', letterSpacing: '-0.01em' }}>
-                  EL CLUB
-                </div>
-                <div style={{ fontSize: '0.66rem', fontWeight: 700, color: '#4b635b', letterSpacing: '0.06em' }}>
-                  PLATAFORMA DE FIDELIZACIÓN DIGITAL
-                </div>
-              </div>
-            </div>
-
-            <h2 style={{ fontSize: '1.65rem', fontWeight: 800, color: '#0f2922', lineHeight: 1.2, marginBottom: 10 }}>
-              Bienvenido de nuevo
-            </h2>
-            <p style={{ color: '#4b635b', fontSize: '0.92rem', lineHeight: 1.55 }}>
-              Accedé a tu tarjeta digital y consultá tus sellos, cupones y premios en todos tus comercios.
-            </p>
-          </div>
-        </div>
-
-        <div style={{ padding: '28px 24px' }}>
           <div className="brand-header account-home-header">
             <div className="brand-logo-placeholder">✦</div>
             <div>
@@ -283,8 +289,8 @@ export function HomePage() {
         >
           {registro ? 'Ya tengo cuenta' : 'Crear una cuenta nueva'}
         </button>
-        </div>
       </section>
+      </div>
 
       {verPoliticas && (
         <div
