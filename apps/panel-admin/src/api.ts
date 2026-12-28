@@ -4,6 +4,10 @@ const API_BASE = import.meta.env.VITE_API_URL ?? '/api';
 
 let accessToken: string | null = null;
 
+export function setAccessToken(token: string | null) {
+  accessToken = token;
+}
+
 export class ApiError extends Error {
   public readonly status: number;
   public readonly code: string | undefined;

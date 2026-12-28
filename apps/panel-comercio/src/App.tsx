@@ -12,7 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import type { LoginResponse } from '@loyalty/shared';
-import { apiRequest, logoutComercio, tryRefreshSession } from './api';
+import { apiRequest, logoutComercio, setAccessToken, tryRefreshSession } from './api';
 import { LoginView } from './components/LoginView';
 import { FloatingChat } from './components/FloatingChat';
 import { PoliticasModal } from './components/PoliticasModal';
@@ -47,6 +47,7 @@ function App() {
       })
         .then((res) => {
           if (res.usuario.rol !== 'superadmin') {
+            setAccessToken(res.accessToken);
             setUsuario(res.usuario);
           }
         })

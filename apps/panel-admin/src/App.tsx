@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { Building2, CalendarClock, CreditCard, LayoutDashboard, LogOut, ShieldCheck, Wallet } from 'lucide-react';
 import type { LoginResponse } from '@loyalty/shared';
-import { apiRequest, logoutAdmin, tryRefreshSession } from './api';
+import { apiRequest, logoutAdmin, setAccessToken, tryRefreshSession } from './api';
 import { GuaraniesIcon } from './components/GuaraniesIcon';
 import { LoginView } from './components/LoginView';
 import { FloatingChat } from './components/FloatingChat';
@@ -28,6 +28,7 @@ function App() {
       })
         .then((res) => {
           if (res.usuario.rol === 'superadmin') {
+            setAccessToken(res.accessToken);
             setUsuario(res.usuario);
           }
         })
