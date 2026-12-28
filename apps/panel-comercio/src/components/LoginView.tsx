@@ -184,6 +184,22 @@ export function LoginView({ onSuccess }: Props) {
             <LogIn size={18} />
             {loading ? 'Verificando...' : 'Ingresar al panel'}
           </button>
+
+          <div style={{ textAlign: 'center', marginTop: 6, paddingTop: 12, borderTop: '1px solid #e2ece7' }}>
+            <a
+              href="https://wa.me/595983238811"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: '#174D3D',
+                fontSize: '0.88rem',
+                fontWeight: 600,
+                textDecoration: 'underline',
+              }}
+            >
+              Contactar a soporte
+            </a>
+          </div>
         </form>
         </div>
       </div>
