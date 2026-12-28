@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Crown, KeyRound, LogIn, Phone, User, UserPlus } from 'lucide-react';
+import { Award, Crown, KeyRound, LogIn, Phone, QrCode, Smartphone, User, UserPlus } from 'lucide-react';
 import { iniciarSesionCuenta, misTarjetas, registrarCuenta, type CuentaSesion } from '../api';
 
 const SESSION_KEY = 'loyalty_customer_session';
@@ -121,33 +121,78 @@ export function HomePage() {
         style={{
           background: '#174D3D',
           color: '#ffffff',
-          padding: '40px 32px',
+          padding: '44px 36px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
+          position: 'relative',
+          overflow: 'hidden',
         }}
       >
-        <div style={{ maxWidth: 380, margin: '0 auto', width: '100%' }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 12,
-              background: 'rgba(255, 255, 255, 0.14)',
-              color: '#ffffff',
-              display: 'grid',
-              placeItems: 'center',
-              marginBottom: 24,
-            }}
-          >
-            <Crown size={24} />
+        <div style={{ maxWidth: 400, margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 12,
+                border: '1.5px solid rgba(255, 255, 255, 0.7)',
+                color: '#ffffff',
+                display: 'grid',
+                placeItems: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Crown size={22} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '-0.01em', lineHeight: 1.1 }}>
+                EL CLUB
+              </div>
+              <div style={{ fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.8)' }}>
+                Plataforma de Fidelización Digital
+              </div>
+            </div>
           </div>
-          <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.4rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 14, color: '#ffffff' }}>
-            ¡Bienvenido de nuevo!
-          </h2>
-          <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '1rem', lineHeight: 1.55 }}>
-            Tus tarjetas, sellos y premios te esperan aquí.
-          </p>
+
+          <div style={{ borderLeft: '2px solid #34d399', paddingLeft: 14, marginBottom: 28 }}>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.25rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 10, color: '#ffffff' }}>
+              ¡Bienvenido de nuevo!
+            </h2>
+            <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.96rem', lineHeight: 1.5 }}>
+              Consultá tus tarjetas digitales, sellos acumulados y premios en tus comercios favoritos.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gap: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Smartphone size={18} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Tus tarjetas</div>
+                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Todas tus tarjetas de sellos en un solo lugar.</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <QrCode size={18} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Tu código QR</div>
+                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Mostralo en caja para sumar sellos al instante.</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Award size={18} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Premios</div>
+                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Canjeá tus premios directo en el local.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Eye, EyeOff, Lock, LogIn, Store } from 'lucide-react';
+import { BarChart3, Crown, Eye, EyeOff, Gift, Lock, LogIn, Users } from 'lucide-react';
 import type { LoginResponse } from '@loyalty/shared';
 import { ApiError, loginComercio } from '../api';
 
@@ -68,33 +68,78 @@ export function LoginView({ onSuccess }: Props) {
         style={{
           background: '#174D3D',
           color: '#ffffff',
-          padding: '40px 32px',
+          padding: '44px 36px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'center',
+          position: 'relative',
+          overflow: 'hidden',
         }}
       >
-        <div style={{ maxWidth: 380, margin: '0 auto', width: '100%' }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 12,
-              background: 'rgba(255, 255, 255, 0.14)',
-              color: '#ffffff',
-              display: 'grid',
-              placeItems: 'center',
-              marginBottom: 24,
-            }}
-          >
-            <Store size={24} />
+        <div style={{ maxWidth: 400, margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 12,
+                border: '1.5px solid rgba(255, 255, 255, 0.7)',
+                color: '#ffffff',
+                display: 'grid',
+                placeItems: 'center',
+                flexShrink: 0,
+              }}
+            >
+              <Crown size={22} />
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '-0.01em', lineHeight: 1.1 }}>
+                EL CLUB
+              </div>
+              <div style={{ fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.8)' }}>
+                Plataforma de Fidelización Digital
+              </div>
+            </div>
           </div>
-          <h2 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.4rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 14, color: '#ffffff' }}>
-            ¡Bienvenido de nuevo!
-          </h2>
-          <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '1rem', lineHeight: 1.55 }}>
-            Tus clientes, sellos y premios te esperan en el panel.
-          </p>
+
+          <div style={{ borderLeft: '2px solid #34d399', paddingLeft: 14, marginBottom: 28 }}>
+            <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.25rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 10, color: '#ffffff' }}>
+              ¡Bienvenido de nuevo!
+            </h2>
+            <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.96rem', lineHeight: 1.5 }}>
+              Gestioná tu programa de fidelización y hacé crecer la relación con tus clientes.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gap: 16 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Users size={18} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Clientes</div>
+                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Conocé y fidelizá a tus clientes.</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Gift size={18} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Beneficios</div>
+                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Creá promociones y premios.</div>
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <BarChart3 size={18} />
+              </div>
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Reportes</div>
+                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Analizá resultados y tomá mejores decisiones.</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
