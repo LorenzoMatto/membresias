@@ -14,6 +14,19 @@ export default function App() {
   const [clave, setClave] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [contactoAbierto, setContactoAbierto] = useState(false);
+  const [contactoNombre, setContactoNombre] = useState('');
+  const [contactoCorreo, setContactoCorreo] = useState('');
+  const [contactoMensaje, setContactoMensaje] = useState('');
+  const [contactoEnviado, setContactoEnviado] = useState(false);
+
+  function handleContactoSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setContactoEnviado(true);
+    setContactoNombre('');
+    setContactoCorreo('');
+    setContactoMensaje('');
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -250,12 +263,103 @@ export default function App() {
       </main>
 
       <footer className="footer">
-        <div className="club-container footer-inner">
-          <span>© {new Date().getFullYear()} EL CLUB. Todos los derechos reservados.</span>
-          <div className="footer-links">
-            <a href={ADMIN_URL} className="footer-admin-link">
-              Administración
-            </a>
+        <div className="club-container">
+          {contactoAbierto && (
+            <div className="form-card" style={{ marginBottom: 24, maxWidth: 520 }}>
+              <h3 style={{ fontSize: '1.05rem', color: 'var(--club-text)', marginBottom: 12 }}>
+                Contacto
+              </h3>
+              {contactoEnviado ? (
+                <div style={{ display: 'grid', gap: 12 }}>
+                  <p style={{ color: 'var(--club-primary)', fontWeight: 600 }}>
+                    Mensaje enviado. Te responderemos pronto.
+                  </p>
+                  <div>
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={() => {
+                        setContactoEnviado(false);
+                        setContactoAbierto(false);
+                      }}
+                    >
+                      Cerrar
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleContactoSubmit} style={{ display: 'grid', gap: 12 }}>
+                  <div className="field">
+                    <label htmlFor="contacto-nombre">Nombre y teléfono</label>
+                    <input
+                      id="contacto-nombre"
+                      className="input"
+                      value={contactoNombre}
+                      onChange={(e) => setContactoNombre(e.target.value)}
+                      placeholder="Tu nombre y teléfono"
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="contacto-correo">Correo</label>
+                    <input
+                      id="contacto-correo"
+                      type="email"
+                      className="input"
+                      value={contactoCorreo}
+                      onChange={(e) => setContactoCorreo(e.target.value)}
+                      placeholder="tu@correo.com"
+                      required
+                    />
+                  </div>
+                  <div className="field">
+                    <label htmlFor="contacto-mensaje">Mensaje</label>
+                    <textarea
+                      id="contacto-mensaje"
+                      className="input"
+                      rows={3}
+                      value={contactoMensaje}
+                      onChange={(e) => setContactoMensaje(e.target.value)}
+                      placeholder="Escribe tu consulta"
+                      style={{ minHeight: 88, resize: 'vertical' }}
+                      required
+                    />
+                  </div>
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                    <button type="submit" className="btn btn-primary">
+                      Enviar
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-outline"
+                      onClick={() => {
+                        setContactoAbierto(false);
+                        setContactoEnviado(false);
+                      }}
+                    >
+                      Cancelar
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
+          )}
+
+          <div className="footer-inner">
+            <span>© {new Date().getFullYear()} EL CLUB. Todos los derechos reservados.</span>
+            <div className="footer-links">
+              <button
+                type="button"
+                className="footer-admin-link"
+                style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
+                onClick={() => {
+                  setContactoAbierto((v) => !v);
+                  setContactoEnviado(false);
+                }}
+              >
+                Contacto
+              </button>
+            </div>
           </div>
         </div>
       </footer>
