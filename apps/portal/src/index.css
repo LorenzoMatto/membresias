@@ -121,7 +121,7 @@ body {
   display: grid;
   grid-template-columns: 1fr;
   gap: 24px;
-  padding: 24px 0 40px;
+  padding: 20px 0 32px;
   align-items: start;
 }
 
@@ -209,7 +209,7 @@ body {
 }
 
 .section {
-  padding: 48px 0;
+  padding: 36px 0;
   border-top: 1px solid var(--club-border);
 }
 
@@ -258,7 +258,6 @@ body {
 .faq-list {
   display: grid;
   grid-template-columns: 1fr;
-  max-width: 720px;
 }
 
 .faq-item {
@@ -335,7 +334,7 @@ body {
   .hero {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 48px;
-    padding: 56px 0 64px;
+    padding: 40px 0 48px;
     align-items: center;
   }
 

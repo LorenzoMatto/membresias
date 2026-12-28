@@ -90,7 +90,12 @@ export default function App() {
           <button
             type="button"
             className="btn btn-outline"
-            onClick={() => setAccesoAbierto(true)}
+            onClick={() => {
+              setModo('cliente');
+              setAccion('login');
+              setAccesoAbierto(true);
+              setError(null);
+            }}
           >
             Ingresar
           </button>
@@ -100,17 +105,26 @@ export default function App() {
       <main className="club-container">
         <section id="inicio" className="hero">
           <div className="hero-copy">
-            <h1>Tu tarjeta de sellos, en el celular</h1>
+            <h1>
+              Tu tarjeta de sellos,
+              <br />
+              en el celular
+            </h1>
             <p style={{ marginBottom: accesoAbierto ? 0 : 20 }}>
-              Acumula sellos en tus comercios favoritos y canjea premios sin descargar nada.
+              Junta sellos en tus comercios favoritos y gana premios, sin descargar nada.
             </p>
             {!accesoAbierto && (
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={() => setAccesoAbierto(true)}
+                onClick={() => {
+                  setModo('cliente');
+                  setAccion('registro');
+                  setAccesoAbierto(true);
+                  setError(null);
+                }}
               >
-                Ingresar
+                Crear mi cuenta
               </button>
             )}
           </div>
@@ -244,22 +258,22 @@ export default function App() {
             <div className="step-item">
               <span className="step-number">1</span>
               <div>
-                <h3>Te registras</h3>
-                <p>Creas tu cuenta con tu número de teléfono y un PIN en segundos.</p>
+                <h3>Crea tu cuenta</h3>
+                <p>Solo necesitas tu número de teléfono y un PIN.</p>
               </div>
             </div>
             <div className="step-item">
               <span className="step-number">2</span>
               <div>
-                <h3>Muestras tu QR</h3>
-                <p>En cada compra muestras tu código en caja para sumar un sello.</p>
+                <h3>Muestra tu QR</h3>
+                <p>Preséntalo en caja y suma un sello al instante con cada compra.</p>
               </div>
             </div>
             <div className="step-item">
               <span className="step-number">3</span>
               <div>
-                <h3>Ganas tu premio</h3>
-                <p>Al completar tu tarjeta, canjeas tu recompensa directo en el local.</p>
+                <h3>Canjea tu premio</h3>
+                <p>Completa tu tarjeta y recibe tu premio en el mismo local.</p>
               </div>
             </div>
           </div>
@@ -269,24 +283,16 @@ export default function App() {
           <h2 className="section-title">Preguntas frecuentes</h2>
           <div className="faq-list">
             <details className="faq-item">
-              <summary>¿Tengo que descargar alguna aplicación?</summary>
+              <summary>¿Necesito descargar una app?</summary>
               <p>No. Todo funciona desde el navegador de tu celular.</p>
             </details>
             <details className="faq-item">
-              <summary>¿Tiene costo para los clientes?</summary>
-              <p>No. Registrarse y juntar sellos es totalmente gratis.</p>
+              <summary>¿Es gratis para los clientes?</summary>
+              <p>Sí. Registrarse y juntar sellos es totalmente gratis.</p>
             </details>
             <details className="faq-item">
-              <summary>¿Puedo usar la misma cuenta en varios comercios?</summary>
+              <summary>¿Mi cuenta sirve en varios comercios?</summary>
               <p>Sí. Con tu mismo teléfono y PIN puedes guardar tarjetas de todos los comercios adheridos.</p>
-            </details>
-            <details className="faq-item">
-              <summary>¿Cómo sumo sellos en mi tarjeta?</summary>
-              <p>Solo muestras tu código QR en caja al momento de pagar y el comercio acredita el sello al instante.</p>
-            </details>
-            <details className="faq-item">
-              <summary>¿Cómo canjeo mi premio cuando completo los sellos?</summary>
-              <p>Al completar la tarjeta, el comercio valida tu QR en caja y te entrega tu recompensa en el momento.</p>
             </details>
           </div>
         </section>
