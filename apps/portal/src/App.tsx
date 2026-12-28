@@ -94,20 +94,14 @@ export default function App() {
             </span>
             <span>EL CLUB</span>
           </a>
-          {!accesoAbierto && (
-            <button
-              type="button"
-              className="btn btn-outline"
-              onClick={() => {
-                setModo('cliente');
-                setAccion('login');
-                setAccesoAbierto(true);
-                setError(null);
-              }}
-            >
-              Ingresar
-            </button>
-          )}
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <a href="https://elclub-comercio.vercel.app/" className="btn btn-outline">
+              Ingresar Comercio
+            </a>
+            <a href="https://elclub-usuario.vercel.app/" className="btn btn-outline">
+              Ingresar usuario
+            </a>
+          </div>
         </div>
       </header>
 
