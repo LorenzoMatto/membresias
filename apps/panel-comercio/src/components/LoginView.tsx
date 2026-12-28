@@ -78,13 +78,13 @@ export function LoginView({ onSuccess }: Props) {
           overflow: 'hidden',
         }}
       >
-        <div style={{ maxWidth: 400, margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
+        <div style={{ maxWidth: 520, margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 40 }}>
             <div
               style={{
-                width: 44,
-                height: 44,
-                borderRadius: 12,
+                width: 52,
+                height: 52,
+                borderRadius: 14,
                 border: '1.5px solid rgba(255, 255, 255, 0.7)',
                 color: '#ffffff',
                 display: 'grid',
@@ -92,53 +92,53 @@ export function LoginView({ onSuccess }: Props) {
                 flexShrink: 0,
               }}
             >
-              <Crown size={22} />
+              <Crown size={26} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '-0.01em', lineHeight: 1.1 }}>
+              <div style={{ fontWeight: 800, fontSize: '1.55rem', letterSpacing: '-0.01em', lineHeight: 1.1 }}>
                 EL CLUB
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.8)' }}>
+              <div style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.8)' }}>
                 Plataforma de Fidelización Digital
               </div>
             </div>
           </div>
 
-          <div style={{ borderLeft: '2px solid #34d399', paddingLeft: 14, marginBottom: 28 }}>
-            <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.25rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 10, color: '#ffffff' }}>
+          <div style={{ borderLeft: '3px solid #34d399', paddingLeft: 18, marginBottom: 36 }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.85rem)', fontWeight: 800, lineHeight: 1.12, marginBottom: 14, color: '#ffffff' }}>
               ¡Bienvenido de nuevo!
             </h2>
-            <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.96rem', lineHeight: 1.5 }}>
+            <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '1.1rem', lineHeight: 1.55 }}>
               Gestioná tu programa de fidelización y hacé crecer la relación con tus clientes.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <Users size={18} />
+          <div style={{ display: 'grid', gap: 22 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Users size={22} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Clientes</div>
-                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Conocé y fidelizá a tus clientes.</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Clientes</div>
+                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Conocé y fidelizá a tus clientes.</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <Gift size={18} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Gift size={22} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Beneficios</div>
-                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Creá promociones y premios.</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Beneficios</div>
+                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Creá promociones y premios.</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <BarChart3 size={18} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <BarChart3 size={22} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Reportes</div>
-                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Analizá resultados y tomá mejores decisiones.</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Reportes</div>
+                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Analizá resultados y tomá mejores decisiones.</div>
               </div>
             </div>
           </div>
@@ -157,15 +157,15 @@ export function LoginView({ onSuccess }: Props) {
         <div
           className="login-card"
           style={{
-            width: 'min(400px, 100%)',
+            width: 'min(480px, 100%)',
             background: '#ffffff',
             border: '1px solid #d7e7df',
-            borderRadius: 14,
-            padding: '28px 24px',
+            borderRadius: 16,
+            padding: '40px 36px',
             boxShadow: 'none',
           }}
         >
-          <h1 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: 18, color: '#0f2922' }}>
+          <h1 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: 22, color: '#0f2922' }}>
             Ingresa a tu panel
           </h1>
 

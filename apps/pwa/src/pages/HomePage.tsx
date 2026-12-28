@@ -131,13 +131,13 @@ export function HomePage() {
           overflow: 'hidden',
         }}
       >
-        <div style={{ maxWidth: 400, margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 32 }}>
+        <div style={{ maxWidth: 520, margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 40 }}>
             <div
               style={{
-                width: 44,
-                height: 44,
-                borderRadius: 12,
+                width: 52,
+                height: 52,
+                borderRadius: 14,
                 border: '1.5px solid rgba(255, 255, 255, 0.7)',
                 color: '#ffffff',
                 display: 'grid',
@@ -145,53 +145,53 @@ export function HomePage() {
                 flexShrink: 0,
               }}
             >
-              <Crown size={22} />
+              <Crown size={26} />
             </div>
             <div>
-              <div style={{ fontWeight: 800, fontSize: '1.3rem', letterSpacing: '-0.01em', lineHeight: 1.1 }}>
+              <div style={{ fontWeight: 800, fontSize: '1.55rem', letterSpacing: '-0.01em', lineHeight: 1.1 }}>
                 EL CLUB
               </div>
-              <div style={{ fontSize: '0.78rem', color: 'rgba(255, 255, 255, 0.8)' }}>
+              <div style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.8)' }}>
                 Plataforma de Fidelización Digital
               </div>
             </div>
           </div>
 
-          <div style={{ borderLeft: '2px solid #34d399', paddingLeft: 14, marginBottom: 28 }}>
-            <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.25rem)', fontWeight: 800, lineHeight: 1.15, marginBottom: 10, color: '#ffffff' }}>
+          <div style={{ borderLeft: '3px solid #34d399', paddingLeft: 18, marginBottom: 36 }}>
+            <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.85rem)', fontWeight: 800, lineHeight: 1.12, marginBottom: 14, color: '#ffffff' }}>
               ¡Bienvenido de nuevo!
             </h2>
-            <p style={{ color: 'rgba(255, 255, 255, 0.85)', fontSize: '0.96rem', lineHeight: 1.5 }}>
+            <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '1.1rem', lineHeight: 1.55 }}>
               Consultá tus tarjetas digitales, sellos acumulados y premios en tus comercios favoritos.
             </p>
           </div>
 
-          <div style={{ display: 'grid', gap: 16 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <Smartphone size={18} />
+          <div style={{ display: 'grid', gap: 22 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Smartphone size={22} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Tus tarjetas</div>
-                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Todas tus tarjetas de sellos en un solo lugar.</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Tus tarjetas</div>
+                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Todas tus tarjetas de sellos en un solo lugar.</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <QrCode size={18} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <QrCode size={22} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Tu código QR</div>
-                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Mostralo en caja para sumar sellos al instante.</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Tu código QR</div>
+                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Mostralo en caja para sumar sellos al instante.</div>
               </div>
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-              <div style={{ width: 40, height: 40, borderRadius: 10, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <Award size={18} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
+                <Award size={22} />
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Premios</div>
-                <div style={{ fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>Canjeá tus premios directo en el local.</div>
+                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Premios</div>
+                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Canjeá tus premios directo en el local.</div>
               </div>
             </div>
           </div>
@@ -210,11 +210,11 @@ export function HomePage() {
         <section
           className="glass-panel"
           style={{
-            width: 'min(420px, 100%)',
+            width: 'min(480px, 100%)',
             background: '#ffffff',
             border: '1px solid #d7e7df',
-            borderRadius: 14,
-            padding: '28px 24px',
+            borderRadius: 16,
+            padding: '40px 36px',
             boxShadow: 'none',
           }}
         >
