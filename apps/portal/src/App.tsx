@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Sparkles, Store, User } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Sparkles, Store, User, X } from 'lucide-react';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'https://membresias-production.up.railway.app').replace(/\/$/, '');
 const COMERCIO_URL = import.meta.env.VITE_COMERCIO_URL || 'https://membresias-comercio.vercel.app';
@@ -15,6 +15,13 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [accesoAbierto, setAccesoAbierto] = useState(false);
+  const accesoRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (accesoAbierto && window.innerWidth < 768) {
+      accesoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [accesoAbierto]);
   const [contactoAbierto, setContactoAbierto] = useState(false);
   const [contactoNombre, setContactoNombre] = useState('');
   const [contactoCorreo, setContactoCorreo] = useState('');
@@ -87,18 +94,20 @@ export default function App() {
             </span>
             <span>EL CLUB</span>
           </a>
-          <button
-            type="button"
-            className="btn btn-outline"
-            onClick={() => {
-              setModo('cliente');
-              setAccion('login');
-              setAccesoAbierto(true);
-              setError(null);
-            }}
-          >
-            Ingresar
-          </button>
+          {!accesoAbierto && (
+            <button
+              type="button"
+              className="btn btn-outline"
+              onClick={() => {
+                setModo('cliente');
+                setAccion('login');
+                setAccesoAbierto(true);
+                setError(null);
+              }}
+            >
+              Ingresar
+            </button>
+          )}
         </div>
       </header>
 
@@ -130,19 +139,22 @@ export default function App() {
           </div>
 
           {accesoAbierto && (
-            <div id="acceso-central" className="form-card">
+            <div id="acceso-central" ref={accesoRef} className="form-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <strong style={{ fontSize: '0.98rem' }}>¿Cómo quieres ingresar?</strong>
+                <strong style={{ fontSize: '0.98rem' }}>
+                  {modo === 'cliente' && accion === 'registro' ? 'Crea tu cuenta' : 'Ingresa a tu cuenta'}
+                </strong>
                 <button
                   type="button"
                   className="btn btn-ghost"
-                  style={{ minHeight: 36, padding: '4px 10px' }}
+                  aria-label="Cerrar"
+                  style={{ minHeight: 44, minWidth: 44, padding: 8 }}
                   onClick={() => {
                     setAccesoAbierto(false);
                     setError(null);
                   }}
                 >
-                  Cerrar
+                  <X size={18} />
                 </button>
               </div>
             <div className="tabs" role="tablist" aria-label="Tipo de cuenta">
@@ -244,7 +256,16 @@ export default function App() {
                   className="btn btn-ghost"
                   onClick={() => setAccion(accion === 'login' ? 'registro' : 'login')}
                 >
-                  {accion === 'login' ? '¿No tienes cuenta? Regístrate' : 'Ya tengo cuenta'}
+                  {accion === 'login' ? (
+                    <span>
+                      ¿No tienes cuenta?{' '}
+                      <span style={{ color: 'var(--club-primary)', textDecoration: 'underline' }}>
+                        Créala aquí
+                      </span>
+                    </span>
+                  ) : (
+                    'Ya tengo cuenta'
+                  )}
                 </button>
               )}
             </form>
