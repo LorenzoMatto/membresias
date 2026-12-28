@@ -270,7 +270,11 @@ export function HomePage() {
               </label>
             </div>
           )}
-          <button className="btn btn-secondary" disabled={enviando || (registro && !aceptoPoliticas)}>
+          <button
+            className="btn btn-secondary"
+            style={{ width: '100%' }}
+            disabled={enviando || (registro && !aceptoPoliticas)}
+          >
             {enviando ? 'Un momento...' : registro ? 'Crear mi cuenta' : 'Ingresar'}
           </button>
         </form>
