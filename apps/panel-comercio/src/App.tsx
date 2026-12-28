@@ -37,6 +37,24 @@ function App() {
   }, [usuario]);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (code) {
+      window.history.replaceState({}, '', window.location.pathname);
+      apiRequest<LoginResponse>('/auth/sso/exchange', {
+        method: 'POST',
+        body: JSON.stringify({ code }),
+      })
+        .then((res) => {
+          if (res.usuario.rol !== 'superadmin') {
+            setUsuario(res.usuario);
+          }
+        })
+        .catch(() => {})
+        .finally(() => setCheckingSession(false));
+      return;
+    }
+
     tryRefreshSession()
       .then((res) => {
         if (res && res.usuario.rol !== 'superadmin') {

@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { eq } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
@@ -7,6 +8,7 @@ import { comercios } from '../../db/schema/index.js';
 import { requireAuth } from '../../middleware/auth.js';
 import { AppError } from '../../lib/errors.js';
 import { env } from '../../config/env.js';
+import { redis } from '../../lib/redis.js';
 import { loginUsuario, logoutUsuario, refreshAccessToken } from './auth.service.js';
 
 const loginSchema = z.object({
@@ -95,5 +97,60 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
       },
       comercio,
     });
+  });
+
+  app.post('/auth/sso/code', { preHandler: requireAuth }, async (request, reply) => {
+    const auth = request.authUser;
+    if (!auth) throw new AppError(401, 'No autorizado.');
+    const code = randomUUID();
+    await redis.set(
+      `auth:sso:${code}`,
+      JSON.stringify({
+        sub: auth.sub,
+        comercioId: auth.comercioId,
+        rol: auth.rol,
+        username: auth.username,
+        nombre: auth.nombre,
+      }),
+      'EX',
+      30,
+    );
+    return reply.send({ code });
+  });
+
+  app.post('/auth/sso/exchange', async (request, reply) => {
+    const { code } = z.object({ code: z.string().uuid('Código SSO inválido') }).parse(request.body);
+    const key = `auth:sso:${code}`;
+    const raw = await redis.get(key);
+    if (!raw) throw new AppError(401, 'Código SSO inválido o expirado.');
+    await redis.del(key);
+
+    const user = JSON.parse(raw) as {
+      sub: string;
+      comercioId: string | null;
+      rol: 'superadmin' | 'admin_comercio' | 'empleado';
+      username: string;
+      nombre: string;
+    };
+
+    const jti = randomUUID();
+    const userSessionKey = `auth:user-active-jti:${user.sub}`;
+    const prevJti = await redis.get(userSessionKey);
+    if (prevJti) await redis.del(`auth:session:${prevJti}`);
+    await redis.set(userSessionKey, jti, 'EX', 604_800);
+    await redis.set(`auth:session:${jti}`, user.sub, 'EX', 604_800);
+
+    const accessToken = app.jwt.sign({ ...user, jti }, { expiresIn: 900 });
+    const refreshToken = app.jwt.sign({ ...user, jti, type: 'refresh' }, { expiresIn: REFRESH_TOKEN_TTL_DAYS * 86_400 });
+
+    reply.setCookie(REFRESH_COOKIE_NAME, refreshToken, {
+      httpOnly: true,
+      sameSite: env.NODE_ENV === 'production' ? 'none' : 'strict',
+      secure: env.NODE_ENV === 'production',
+      path: '/',
+      maxAge: REFRESH_TOKEN_TTL_DAYS * 86_400,
+    });
+
+    return reply.send({ accessToken, usuario: { id: user.sub, ...user } });
   });
 }

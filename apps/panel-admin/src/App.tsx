@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { Building2, CalendarClock, CreditCard, LayoutDashboard, LogOut, ShieldCheck, Wallet } from 'lucide-react';
 import type { LoginResponse } from '@loyalty/shared';
-import { logoutAdmin, tryRefreshSession } from './api';
+import { apiRequest, logoutAdmin, tryRefreshSession } from './api';
 import { GuaraniesIcon } from './components/GuaraniesIcon';
 import { LoginView } from './components/LoginView';
 import { FloatingChat } from './components/FloatingChat';
@@ -18,6 +18,24 @@ function App() {
   const [checking, setChecking] = useState(true);
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get('code');
+    if (code) {
+      window.history.replaceState({}, '', window.location.pathname);
+      apiRequest<LoginResponse>('/auth/sso/exchange', {
+        method: 'POST',
+        body: JSON.stringify({ code }),
+      })
+        .then((res) => {
+          if (res.usuario.rol === 'superadmin') {
+            setUsuario(res.usuario);
+          }
+        })
+        .catch(() => {})
+        .finally(() => setChecking(false));
+      return;
+    }
+
     tryRefreshSession()
       .then((res) => {
         if (res && res.usuario.rol === 'superadmin') {
