@@ -233,6 +233,18 @@ export default function App() {
               <summary>¿Tiene costo para los clientes?</summary>
               <p>No. Registrarse y juntar sellos es totalmente gratis.</p>
             </details>
+            <details className="faq-item">
+              <summary>¿Puedo usar la misma cuenta en varios comercios?</summary>
+              <p>Sí. Con tu mismo teléfono y PIN puedes guardar tarjetas de todos los comercios adheridos.</p>
+            </details>
+            <details className="faq-item">
+              <summary>¿Cómo sumo sellos en mi tarjeta?</summary>
+              <p>Solo muestras tu código QR en caja al momento de pagar y el comercio acredita el sello al instante.</p>
+            </details>
+            <details className="faq-item">
+              <summary>¿Cómo canjeo mi premio cuando completo los sellos?</summary>
+              <p>Al completar la tarjeta, el comercio valida tu QR en caja y te entrega tu recompensa en el momento.</p>
+            </details>
           </div>
         </section>
       </main>
