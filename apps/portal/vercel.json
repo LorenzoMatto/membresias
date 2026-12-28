@@ -1,3 +1,8 @@
 {
+  "redirects": [
+    { "source": "/admin", "destination": "https://elclub-admin.vercel.app", "permanent": false },
+    { "source": "/comercio", "destination": "https://elclub-comercio.vercel.app", "permanent": false },
+    { "source": "/usuario", "destination": "https://elclub-usuario.vercel.app", "permanent": false }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
