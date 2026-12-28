@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Award, CheckCircle2, QrCode, ShieldCheck, Sparkles, Store, User } from 'lucide-react';
+import { Sparkles, Store, User } from 'lucide-react';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'https://membresias-production.up.railway.app').replace(/\/$/, '');
 const COMERCIO_URL = import.meta.env.VITE_COMERCIO_URL || 'https://membresias-comercio.vercel.app';
@@ -69,16 +69,11 @@ export default function App() {
         <div className="club-container club-nav">
           <a href="#inicio" className="club-brand">
             <span className="club-brand-badge">
-              <Sparkles size={20} />
+              <Sparkles size={18} />
             </span>
             <span>EL CLUB</span>
           </a>
-          <nav className="club-nav-links">
-            <a href="#beneficios">Beneficios</a>
-            <a href="#accesos">Accesos</a>
-            <a href="#faq">Preguntas frecuentes</a>
-          </nav>
-          <a href="#acceso-central" className="btn btn-primary">
+          <a href="#acceso-central" className="btn btn-outline">
             Ingresar
           </a>
         </div>
@@ -86,46 +81,20 @@ export default function App() {
 
       <main className="club-container">
         <section id="inicio" className="hero">
-          <div>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-                background: '#dcfce7',
-                color: '#174D3D',
-                padding: '6px 12px',
-                borderRadius: 999,
-                fontSize: '0.82rem',
-                fontWeight: 700,
-                marginBottom: 14,
-              }}
-            >
-              <CheckCircle2 size={15} /> Plataforma SaaS de Fidelización Digital
-            </span>
-            <h1 style={{ fontSize: 'clamp(2rem, 4vw, 2.9rem)', lineHeight: 1.15, marginBottom: 16 }}>
-              Tu tarjeta de sellos digitales en <span style={{ color: '#174D3D' }}>EL CLUB</span>
-            </h1>
-            <p style={{ color: 'var(--club-muted)', fontSize: '1.05rem', marginBottom: 24 }}>
-              Conecta comercios y clientes con tarjetas digitales por QR sin descargar aplicaciones.
-              Acumula sellos, desbloquea premios y gestiona tu negocio desde un solo lugar.
+          <div className="hero-copy">
+            <h1>Tu tarjeta de sellos, en el celular</h1>
+            <p>
+              Acumula sellos en tus comercios favoritos y canjea premios sin descargar nada.
             </p>
-            <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-              <a href={USUARIO_URL} className="btn btn-primary">
-                <User size={17} /> Soy Cliente
-              </a>
-              <a href={COMERCIO_URL} className="btn btn-secondary">
-                <Store size={17} /> Soy Comercio
-              </a>
-            </div>
           </div>
 
-          <div id="acceso-central" className="card">
-            <div style={{ display: 'flex', gap: 8, marginBottom: 16 }}>
+          <div id="acceso-central" className="form-card">
+            <div className="tabs" role="tablist" aria-label="Tipo de cuenta">
               <button
                 type="button"
-                className={`btn ${modo === 'cliente' ? 'btn-primary' : 'btn-secondary'}`}
-                style={{ flex: 1 }}
+                role="tab"
+                aria-selected={modo === 'cliente'}
+                className={`tab-btn ${modo === 'cliente' ? 'active' : ''}`}
                 onClick={() => {
                   setModo('cliente');
                   setError(null);
@@ -135,23 +104,25 @@ export default function App() {
               </button>
               <button
                 type="button"
-                className={`btn ${modo === 'comercio' ? 'btn-primary' : 'btn-secondary'}`}
-                style={{ flex: 1 }}
+                role="tab"
+                aria-selected={modo === 'comercio'}
+                className={`tab-btn ${modo === 'comercio' ? 'active' : ''}`}
                 onClick={() => {
                   setModo('comercio');
                   setAccion('login');
                   setError(null);
                 }}
               >
-                <Store size={16} /> Comercio / Admin
+                <Store size={16} /> Comercio
               </button>
             </div>
 
             <form onSubmit={(e) => void handleSubmit(e)} style={{ display: 'grid', gap: 12 }}>
               {modo === 'cliente' && accion === 'registro' && (
-                <div>
-                  <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>Tu nombre</label>
+                <div className="field">
+                  <label htmlFor="portal-nombre">Tu nombre</label>
                   <input
+                    id="portal-nombre"
                     className="input"
                     value={nombre}
                     onChange={(e) => setNombre(e.target.value)}
@@ -160,11 +131,12 @@ export default function App() {
                 </div>
               )}
 
-              <div>
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+              <div className="field">
+                <label htmlFor="portal-identificador">
                   {modo === 'cliente' ? 'Teléfono' : 'Usuario'}
                 </label>
                 <input
+                  id="portal-identificador"
                   className="input"
                   value={identificador}
                   onChange={(e) => setIdentificador(e.target.value)}
@@ -173,11 +145,12 @@ export default function App() {
                 />
               </div>
 
-              <div>
-                <label style={{ fontSize: '0.84rem', fontWeight: 600 }}>
+              <div className="field">
+                <label htmlFor="portal-clave">
                   {modo === 'cliente' ? 'PIN (4 a 6 dígitos)' : 'Contraseña'}
                 </label>
                 <input
+                  id="portal-clave"
                   type="password"
                   className="input"
                   value={clave}
@@ -188,12 +161,13 @@ export default function App() {
 
               {error && (
                 <div
+                  role="alert"
                   style={{
                     background: '#fee2e2',
                     color: '#991b1b',
                     padding: '10px 12px',
                     borderRadius: 10,
-                    fontSize: '0.85rem',
+                    fontSize: '0.88rem',
                   }}
                 >
                   {error}
@@ -204,14 +178,14 @@ export default function App() {
                 {loading
                   ? 'Procesando...'
                   : accion === 'registro' && modo === 'cliente'
-                    ? 'Crear mi cuenta en EL CLUB'
-                    : 'Ingresar a EL CLUB'}
+                    ? 'Crear mi cuenta'
+                    : 'Ingresar'}
               </button>
 
               {modo === 'cliente' && (
                 <button
                   type="button"
-                  className="btn btn-secondary"
+                  className="btn btn-ghost"
                   onClick={() => setAccion(accion === 'login' ? 'registro' : 'login')}
                 >
                   {accion === 'login' ? '¿No tienes cuenta? Regístrate' : 'Ya tengo cuenta'}
@@ -221,95 +195,60 @@ export default function App() {
           </div>
         </section>
 
-        <section id="beneficios" className="section">
-          <h2 style={{ fontSize: '1.7rem', marginBottom: 20 }}>¿Por qué elegir EL CLUB?</h2>
-          <div className="grid-3">
-            <div className="card">
-              <QrCode size={28} color="#174D3D" style={{ marginBottom: 10 }} />
-              <h3 style={{ marginBottom: 6 }}>100% Web y QR</h3>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.92rem' }}>
-                Tus clientes escanean el QR en segundos desde Safari o Chrome sin instalar apps.
-              </p>
+        <section id="como-funciona" className="section">
+          <h2 className="section-title">Cómo funciona</h2>
+          <div className="steps-list">
+            <div className="step-item">
+              <span className="step-number">1</span>
+              <div>
+                <h3>Te registras</h3>
+                <p>Creas tu cuenta con tu número de teléfono y un PIN en segundos.</p>
+              </div>
             </div>
-            <div className="card">
-              <Award size={28} color="#174D3D" style={{ marginBottom: 10 }} />
-              <h3 style={{ marginBottom: 6 }}>Sellos y Raspables</h3>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.92rem' }}>
-                Configura premios por visita, tarjetas raspables y recompensas con tu propio logo.
-              </p>
+            <div className="step-item">
+              <span className="step-number">2</span>
+              <div>
+                <h3>Muestras tu QR</h3>
+                <p>En cada compra muestras tu código en caja para sumar un sello.</p>
+              </div>
             </div>
-            <div className="card">
-              <ShieldCheck size={28} color="#174D3D" style={{ marginBottom: 10 }} />
-              <h3 style={{ marginBottom: 6 }}>Seguridad y Control</h3>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.92rem' }}>
-                Validación en servidor, aislamiento por comercio y registro completo de auditoría.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="accesos" className="section">
-          <h2 style={{ fontSize: '1.7rem', marginBottom: 20 }}>Accesos del ecosistema</h2>
-          <div className="grid-3">
-            <div className="card">
-              <h3>Portal de Clientes</h3>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.9rem', margin: '8px 0 16px' }}>
-                Consulta tus tarjetas digitales, sellos acumulados y código QR para caja.
-              </p>
-              <a href={USUARIO_URL} className="btn btn-primary" style={{ width: '100%' }}>
-                Ir al Portal Cliente
-              </a>
-            </div>
-            <div className="card">
-              <h3>Panel de Comercios</h3>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.9rem', margin: '8px 0 16px' }}>
-                Acredita sellos, escanea QRs, gestiona tu equipo y personaliza tu programa.
-              </p>
-              <a href={COMERCIO_URL} className="btn btn-primary" style={{ width: '100%' }}>
-                Ir al Panel Comercio
-              </a>
-            </div>
-            <div className="card">
-              <h3>Administración</h3>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.9rem', margin: '8px 0 16px' }}>
-                Gestión maestra de comercios, planes, cobros, vencimientos y soporte.
-              </p>
-              <a href={ADMIN_URL} className="btn btn-secondary" style={{ width: '100%' }}>
-                Acceso Administración
-              </a>
+            <div className="step-item">
+              <span className="step-number">3</span>
+              <div>
+                <h3>Ganas tu premio</h3>
+                <p>Al completar tu tarjeta, canjeas tu recompensa directo en el local.</p>
+              </div>
             </div>
           </div>
         </section>
 
         <section id="faq" className="section">
-          <h2 style={{ fontSize: '1.7rem', marginBottom: 20 }}>Preguntas frecuentes</h2>
-          <div className="grid-2">
-            <div className="faq-item">
-              <h4>¿Los clientes deben descargar una aplicación?</h4>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.9rem', marginTop: 6 }}>
-                No. Todo funciona directo desde el navegador del celular escaneando el código QR.
-              </p>
-            </div>
-            <div className="faq-item">
-              <h4>¿Cómo se protegen los datos?</h4>
-              <p style={{ color: 'var(--club-muted)', fontSize: '0.9rem', marginTop: 6 }}>
-                Cada comercio opera aislado, las contraseñas y PINs se cifran y todas las sesiones
-                se validan en servidor.
-              </p>
-            </div>
+          <h2 className="section-title">Preguntas frecuentes</h2>
+          <div className="faq-list">
+            <details className="faq-item">
+              <summary>¿Tengo que descargar alguna aplicación?</summary>
+              <p>No. Todo funciona desde el navegador de tu celular.</p>
+            </details>
+            <details className="faq-item">
+              <summary>¿Tiene costo para los clientes?</summary>
+              <p>No. Registrarse y juntar sellos es totalmente gratis.</p>
+            </details>
+            <details className="faq-item">
+              <summary>¿Qué pasa si olvido mi PIN?</summary>
+              <p>Puedes pedir ayuda en el comercio donde te registraste para restablecerlo.</p>
+            </details>
           </div>
         </section>
       </main>
 
       <footer className="footer">
-        <div
-          className="club-container"
-          style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}
-        >
-          <strong>EL CLUB — Fidelización Digital</strong>
-          <span style={{ opacity: 0.85, fontSize: '0.88rem' }}>
-            © {new Date().getFullYear()} EL CLUB. Todos los derechos reservados.
-          </span>
+        <div className="club-container footer-inner">
+          <span>© {new Date().getFullYear()} EL CLUB. Todos los derechos reservados.</span>
+          <div className="footer-links">
+            <a href={ADMIN_URL} className="footer-admin-link">
+              Administración
+            </a>
+          </div>
         </div>
       </footer>
     </div>
