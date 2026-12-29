@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Sparkles, Store, User, X } from 'lucide-react';
+import { Check, Crown, Store, User, X } from 'lucide-react';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'https://membresias-production.up.railway.app').replace(/\/$/, '');
 const COMERCIO_URL = import.meta.env.VITE_COMERCIO_URL || 'https://membresias-comercio.vercel.app';
@@ -22,6 +22,7 @@ export default function App() {
       accesoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }, [accesoAbierto]);
+
   const [contactoAbierto, setContactoAbierto] = useState(false);
   const [contactoNombre, setContactoNombre] = useState('');
   const [contactoCorreo, setContactoCorreo] = useState('');
@@ -90,11 +91,17 @@ export default function App() {
         <div className="club-container club-nav">
           <a href="#inicio" className="club-brand">
             <span className="club-brand-badge">
-              <Sparkles size={18} />
+              <Crown size={18} />
             </span>
             <span>EL CLUB</span>
           </a>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+
+          <nav className="club-nav-links" aria-label="Navegación principal">
+            <a href="#como-funciona">Cómo funciona</a>
+            <a href="#faq">Preguntas frecuentes</a>
+          </nav>
+
+          <div className="club-nav-actions">
             <a href="https://elclub-comercio.vercel.app/" className="btn btn-outline">
               Ingresar Comercio
             </a>
@@ -113,10 +120,8 @@ export default function App() {
               <br />
               en el celular
             </h1>
-            <p style={{ marginBottom: accesoAbierto ? 0 : 20 }}>
-              Junta sellos en tus comercios favoritos y gana premios, sin descargar nada.
-            </p>
-            {!accesoAbierto && (
+            <p>Junta sellos en tus comercios favoritos y gana premios, sin descargar nada.</p>
+            <div className="hero-actions">
               <button
                 type="button"
                 className="btn btn-primary"
@@ -129,14 +134,37 @@ export default function App() {
               >
                 Crear mi cuenta
               </button>
-            )}
+              {!accesoAbierto && (
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => {
+                    setModo('cliente');
+                    setAccion('login');
+                    setAccesoAbierto(true);
+                    setError(null);
+                  }}
+                >
+                  Ya tengo cuenta
+                </button>
+              )}
+            </div>
           </div>
 
-          {accesoAbierto && (
+          {accesoAbierto ? (
             <div id="acceso-central" ref={accesoRef} className="form-card">
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <strong style={{ fontSize: '0.98rem' }}>
-                  {modo === 'cliente' && accion === 'registro' ? 'Crea tu cuenta' : 'Ingresa a tu cuenta'}
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  marginBottom: 12,
+                }}
+              >
+                <strong style={{ fontSize: '1.05rem' }}>
+                  {modo === 'cliente' && accion === 'registro'
+                    ? 'Crea tu cuenta'
+                    : 'Ingresa a tu cuenta'}
                 </strong>
                 <button
                   type="button"
@@ -151,151 +179,187 @@ export default function App() {
                   <X size={18} />
                 </button>
               </div>
-            <div className="tabs" role="tablist" aria-label="Tipo de cuenta">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={modo === 'cliente'}
-                className={`tab-btn ${modo === 'cliente' ? 'active' : ''}`}
-                onClick={() => {
-                  setModo('cliente');
-                  setError(null);
-                }}
-              >
-                <User size={16} /> Cliente
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={modo === 'comercio'}
-                className={`tab-btn ${modo === 'comercio' ? 'active' : ''}`}
-                onClick={() => {
-                  setModo('comercio');
-                  setAccion('login');
-                  setError(null);
-                }}
-              >
-                <Store size={16} /> Comercio
-              </button>
-            </div>
 
-            <form onSubmit={(e) => void handleSubmit(e)} style={{ display: 'grid', gap: 12 }}>
-              {modo === 'cliente' && accion === 'registro' && (
+              <div className="tabs" role="tablist" aria-label="Tipo de cuenta">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={modo === 'cliente'}
+                  className={`tab-btn ${modo === 'cliente' ? 'active' : ''}`}
+                  onClick={() => {
+                    setModo('cliente');
+                    setError(null);
+                  }}
+                >
+                  <User size={16} /> Cliente
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={modo === 'comercio'}
+                  className={`tab-btn ${modo === 'comercio' ? 'active' : ''}`}
+                  onClick={() => {
+                    setModo('comercio');
+                    setAccion('login');
+                    setError(null);
+                  }}
+                >
+                  <Store size={16} /> Comercio
+                </button>
+              </div>
+
+              <form onSubmit={(e) => void handleSubmit(e)} style={{ display: 'grid', gap: 12 }}>
+                {modo === 'cliente' && accion === 'registro' && (
+                  <div className="field">
+                    <label htmlFor="portal-nombre">Tu nombre</label>
+                    <input
+                      id="portal-nombre"
+                      className="input"
+                      value={nombre}
+                      onChange={(e) => setNombre(e.target.value)}
+                      required
+                    />
+                  </div>
+                )}
+
                 <div className="field">
-                  <label htmlFor="portal-nombre">Tu nombre</label>
+                  <label htmlFor="portal-identificador">
+                    {modo === 'cliente' ? 'Teléfono' : 'Usuario'}
+                  </label>
                   <input
-                    id="portal-nombre"
+                    id="portal-identificador"
                     className="input"
-                    value={nombre}
-                    onChange={(e) => setNombre(e.target.value)}
+                    value={identificador}
+                    onChange={(e) => setIdentificador(e.target.value)}
+                    placeholder={modo === 'cliente' ? 'Ej: 0981123456' : 'Tu usuario'}
                     required
                   />
                 </div>
-              )}
 
-              <div className="field">
-                <label htmlFor="portal-identificador">
-                  {modo === 'cliente' ? 'Teléfono' : 'Usuario'}
-                </label>
-                <input
-                  id="portal-identificador"
-                  className="input"
-                  value={identificador}
-                  onChange={(e) => setIdentificador(e.target.value)}
-                  placeholder={modo === 'cliente' ? 'Ej: 0981123456' : 'Tu usuario'}
-                  required
-                />
-              </div>
+                <div className="field">
+                  <label htmlFor="portal-clave">
+                    {modo === 'cliente' ? 'PIN (4 a 6 dígitos)' : 'Contraseña'}
+                  </label>
+                  <input
+                    id="portal-clave"
+                    type="password"
+                    className="input"
+                    value={clave}
+                    onChange={(e) => setClave(e.target.value)}
+                    required
+                  />
+                </div>
 
-              <div className="field">
-                <label htmlFor="portal-clave">
-                  {modo === 'cliente' ? 'PIN (4 a 6 dígitos)' : 'Contraseña'}
-                </label>
-                <input
-                  id="portal-clave"
-                  type="password"
-                  className="input"
-                  value={clave}
-                  onChange={(e) => setClave(e.target.value)}
-                  required
-                />
-              </div>
+                {error && (
+                  <div
+                    role="alert"
+                    style={{
+                      background: '#fee2e2',
+                      color: '#991b1b',
+                      padding: '10px 12px',
+                      borderRadius: 10,
+                      fontSize: '0.88rem',
+                    }}
+                  >
+                    {error}
+                  </div>
+                )}
 
-              {error && (
-                <div
-                  role="alert"
+                <button type="submit" className="btn btn-primary" disabled={loading}>
+                  {loading
+                    ? 'Procesando...'
+                    : accion === 'registro' && modo === 'cliente'
+                      ? 'Crear mi cuenta'
+                      : 'Ingresar'}
+                </button>
+
+                {modo === 'cliente' && (
+                  <button
+                    type="button"
+                    className="btn btn-ghost"
+                    onClick={() => setAccion(accion === 'login' ? 'registro' : 'login')}
+                  >
+                    {accion === 'login' ? (
+                      <span>
+                        ¿No tienes cuenta?{' '}
+                        <span style={{ color: 'var(--club-primary)', textDecoration: 'underline' }}>
+                          Créala aquí
+                        </span>
+                      </span>
+                    ) : (
+                      'Ya tengo cuenta'
+                    )}
+                  </button>
+                )}
+              </form>
+            </div>
+          ) : (
+            <div className="preview-card" aria-hidden="true">
+              <div className="preview-card-top">
+                <div>
+                  <div style={{ fontSize: '0.78rem', opacity: 0.78 }}>Tarjeta digital</div>
+                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>EL CLUB</div>
+                </div>
+                <span
                   style={{
-                    background: '#fee2e2',
-                    color: '#991b1b',
-                    padding: '10px 12px',
-                    borderRadius: 10,
-                    fontSize: '0.88rem',
+                    fontSize: '0.78rem',
+                    fontWeight: 700,
+                    background: 'rgba(255,255,255,0.14)',
+                    padding: '4px 10px',
+                    borderRadius: 999,
                   }}
                 >
-                  {error}
-                </div>
-              )}
+                  7 / 10 sellos
+                </span>
+              </div>
 
-              <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading
-                  ? 'Procesando...'
-                  : accion === 'registro' && modo === 'cliente'
-                    ? 'Crear mi cuenta'
-                    : 'Ingresar'}
-              </button>
+              <div className="preview-stamps">
+                {Array.from({ length: 10 }, (_, idx) => {
+                  const filled = idx < 7;
+                  return (
+                    <div key={idx} className={`stamp-dot ${filled ? 'filled' : ''}`}>
+                      {filled ? <Check size={16} /> : idx + 1}
+                    </div>
+                  );
+                })}
+              </div>
 
-              {modo === 'cliente' && (
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => setAccion(accion === 'login' ? 'registro' : 'login')}
-                >
-                  {accion === 'login' ? (
-                    <span>
-                      ¿No tienes cuenta?{' '}
-                      <span style={{ color: 'var(--club-primary)', textDecoration: 'underline' }}>
-                        Créala aquí
-                      </span>
-                    </span>
-                  ) : (
-                    'Ya tengo cuenta'
-                  )}
-                </button>
-              )}
-            </form>
+              <div style={{ fontSize: '0.88rem', opacity: 0.88 }}>
+                Te faltan 3 sellos para canjear tu premio.
+              </div>
             </div>
           )}
         </section>
 
         <section id="como-funciona" className="section">
-          <h2 className="section-title">Cómo funciona</h2>
-          <div className="steps-list">
-            <div className="step-item">
+          <div className="section-header">
+            <h2 className="section-title">Cómo funciona</h2>
+            <p className="section-subtitle">Empieza a juntar sellos en tres pasos simples.</p>
+          </div>
+          <div className="steps-grid">
+            <div className="step-card">
               <span className="step-number">1</span>
-              <div>
-                <h3>Crea tu cuenta</h3>
-                <p>Solo necesitas tu número de teléfono y un PIN.</p>
-              </div>
+              <h3>Crea tu cuenta</h3>
+              <p>Solo necesitas tu número de teléfono y un PIN.</p>
             </div>
-            <div className="step-item">
+            <div className="step-card">
               <span className="step-number">2</span>
-              <div>
-                <h3>Muestra tu QR</h3>
-                <p>Preséntalo en caja y suma un sello al instante con cada compra.</p>
-              </div>
+              <h3>Muestra tu QR</h3>
+              <p>Preséntalo en caja y suma un sello al instante con cada compra.</p>
             </div>
-            <div className="step-item">
+            <div className="step-card">
               <span className="step-number">3</span>
-              <div>
-                <h3>Canjea tu premio</h3>
-                <p>Completa tu tarjeta y recibe tu premio en el mismo local.</p>
-              </div>
+              <h3>Canjea tu premio</h3>
+              <p>Completa tu tarjeta y recibe tu premio en el mismo local.</p>
             </div>
           </div>
         </section>
 
         <section id="faq" className="section">
-          <h2 className="section-title">Preguntas frecuentes</h2>
+          <div className="section-header">
+            <h2 className="section-title">Preguntas frecuentes</h2>
+            <p className="section-subtitle">Respuestas rápidas sobre el uso de EL CLUB.</p>
+          </div>
           <div className="faq-list">
             <details className="faq-item">
               <summary>¿Necesito descargar una app?</summary>
@@ -401,8 +465,7 @@ export default function App() {
             <div className="footer-links">
               <button
                 type="button"
-                className="footer-admin-link"
-                style={{ background: 'none', border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
+                className="footer-link"
                 onClick={() => {
                   setContactoAbierto((v) => !v);
                   setContactoEnviado(false);
