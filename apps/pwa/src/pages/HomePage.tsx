@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Award, Crown, KeyRound, LogIn, Phone, QrCode, Smartphone, User, UserPlus } from 'lucide-react';
+import { KeyRound, LogIn, Phone, User, UserPlus } from 'lucide-react';
 import { iniciarSesionCuenta, misTarjetas, registrarCuenta, type CuentaSesion } from '../api';
 
 const SESSION_KEY = 'loyalty_customer_session';
@@ -109,124 +109,17 @@ export function HomePage() {
     );
 
   return (
-    <main
-      style={{
-        width: '100vw',
-        marginLeft: 'calc(50% - 50vw)',
-        minHeight: '100vh',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-        overflowX: 'hidden',
-      }}
-    >
-      <div
-        style={{
-          background: '#174D3D',
-          color: '#ffffff',
-          padding: '44px 36px',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'center',
-          position: 'relative',
-          overflow: 'hidden',
-        }}
-      >
-        <div style={{ maxWidth: 520, margin: '0 auto', width: '100%', position: 'relative', zIndex: 1 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 40 }}>
-            <div
-              style={{
-                width: 52,
-                height: 52,
-                borderRadius: 14,
-                border: '1.5px solid rgba(255, 255, 255, 0.7)',
-                color: '#ffffff',
-                display: 'grid',
-                placeItems: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <Crown size={26} />
-            </div>
-            <div>
-              <div style={{ fontWeight: 800, fontSize: '1.55rem', letterSpacing: '-0.01em', lineHeight: 1.1 }}>
-                EL CLUB
-              </div>
-              <div style={{ fontSize: '0.88rem', color: 'rgba(255, 255, 255, 0.8)' }}>
-                Plataforma de Fidelización Digital
-              </div>
-            </div>
-          </div>
-
-          <div style={{ borderLeft: '3px solid #34d399', paddingLeft: 18, marginBottom: 36 }}>
-            <h2 style={{ fontSize: 'clamp(2rem, 3.8vw, 2.85rem)', fontWeight: 800, lineHeight: 1.12, marginBottom: 14, color: '#ffffff' }}>
-              ¡Bienvenido de nuevo!
-            </h2>
-            <p style={{ color: 'rgba(255, 255, 255, 0.88)', fontSize: '1.1rem', lineHeight: 1.55 }}>
-              Consultá tus tarjetas digitales, sellos acumulados y premios en tus comercios favoritos.
+    <main className="pwa-shell">
+      <section className="glass-panel">
+        <div className="brand-header account-home-header">
+          <div className="brand-logo-placeholder">✦</div>
+          <div>
+            <h1>Mi tarjeta digital</h1>
+            <p style={{ color: 'var(--text-secondary)' }}>
+              Consulta tus tarjetas y cupones desde cualquier lugar.
             </p>
           </div>
-
-          <div style={{ display: 'grid', gap: 22 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <Smartphone size={22} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Tus tarjetas</div>
-                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Todas tus tarjetas de sellos en un solo lugar.</div>
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <QrCode size={22} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Tu código QR</div>
-                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Mostralo en caja para sumar sellos al instante.</div>
-              </div>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-              <div style={{ width: 46, height: 46, borderRadius: 12, background: 'rgba(255,255,255,0.12)', display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <Award size={22} />
-              </div>
-              <div>
-                <div style={{ fontWeight: 700, fontSize: '1.05rem' }}>Premios</div>
-                <div style={{ fontSize: '0.94rem', color: 'rgba(255,255,255,0.8)' }}>Canjeá tus premios directo en el local.</div>
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-
-      <div
-        style={{
-          background: '#f5faf7',
-          padding: '32px 20px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
-      >
-        <section
-          className="glass-panel"
-          style={{
-            width: 'min(480px, 100%)',
-            background: '#ffffff',
-            border: '1px solid #d7e7df',
-            borderRadius: 16,
-            padding: '40px 36px',
-            boxShadow: 'none',
-          }}
-        >
-          <div className="brand-header account-home-header">
-            <div className="brand-logo-placeholder">✦</div>
-            <div>
-              <h1>Mi tarjeta digital</h1>
-              <p style={{ color: 'var(--text-secondary)' }}>
-                Consulta tus tarjetas y cupones desde cualquier lugar.
-              </p>
-            </div>
-          </div>
         <div className="access-context" style={{ marginTop: 22 }}>
           <>{registro ? <UserPlus size={18} /> : <LogIn size={18} />}</>
           <div>
@@ -341,7 +234,6 @@ export function HomePage() {
           {registro ? 'Ya tengo cuenta' : 'Crear una cuenta nueva'}
         </button>
       </section>
-      </div>
 
       {verPoliticas && (
         <div
