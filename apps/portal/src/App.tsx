@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Award, Check, ChevronDown, Crown, QrCode, Smartphone, Store, User, X } from 'lucide-react';
+import { Award, Check, ChevronDown, Crown, QrCode, Smartphone, X } from 'lucide-react';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'https://membresias-production.up.railway.app').replace(/\/$/, '');
 const COMERCIO_URL = import.meta.env.VITE_COMERCIO_URL || 'https://membresias-comercio.vercel.app';
@@ -29,6 +29,7 @@ export default function App() {
   const [contactoCorreo, setContactoCorreo] = useState('');
   const [contactoMensaje, setContactoMensaje] = useState('');
   const [contactoEnviado, setContactoEnviado] = useState(false);
+  const contactoRef = useRef<HTMLDivElement | null>(null);
 
   function handleContactoSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -195,11 +196,7 @@ export default function App() {
                   marginBottom: 12,
                 }}
               >
-                <strong style={{ fontSize: '1.05rem' }}>
-                  {modo === 'cliente' && accion === 'registro'
-                    ? 'Crea tu cuenta'
-                    : 'Ingresa a tu cuenta'}
-                </strong>
+                <strong style={{ fontSize: '1.05rem' }}>Crear cuenta usuario</strong>
                 <button
                   type="button"
                   className="btn btn-ghost"
@@ -214,66 +211,32 @@ export default function App() {
                 </button>
               </div>
 
-              <div className="tabs" role="tablist" aria-label="Tipo de cuenta">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={modo === 'cliente'}
-                  className={`tab-btn ${modo === 'cliente' ? 'active' : ''}`}
-                  onClick={() => {
-                    setModo('cliente');
-                    setError(null);
-                  }}
-                >
-                  <User size={16} /> Cliente
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={modo === 'comercio'}
-                  className={`tab-btn ${modo === 'comercio' ? 'active' : ''}`}
-                  onClick={() => {
-                    setModo('comercio');
-                    setAccion('login');
-                    setError(null);
-                  }}
-                >
-                  <Store size={16} /> Comercio
-                </button>
-              </div>
-
               <form onSubmit={(e) => void handleSubmit(e)} style={{ display: 'grid', gap: 12 }}>
-                {modo === 'cliente' && accion === 'registro' && (
-                  <div className="field">
-                    <label htmlFor="portal-nombre">Tu nombre</label>
-                    <input
-                      id="portal-nombre"
-                      className="input"
-                      value={nombre}
-                      onChange={(e) => setNombre(e.target.value)}
-                      required
-                    />
-                  </div>
-                )}
-
                 <div className="field">
-                  <label htmlFor="portal-identificador">
-                    {modo === 'cliente' ? 'Teléfono' : 'Usuario'}
-                  </label>
+                  <label htmlFor="portal-nombre">Tu nombre</label>
                   <input
-                    id="portal-identificador"
+                    id="portal-nombre"
                     className="input"
-                    value={identificador}
-                    onChange={(e) => setIdentificador(e.target.value)}
-                    placeholder={modo === 'cliente' ? 'Ej: 0981123456' : 'Tu usuario'}
+                    value={nombre}
+                    onChange={(e) => setNombre(e.target.value)}
                     required
                   />
                 </div>
 
                 <div className="field">
-                  <label htmlFor="portal-clave">
-                    {modo === 'cliente' ? 'PIN (4 a 6 dígitos)' : 'Contraseña'}
-                  </label>
+                  <label htmlFor="portal-identificador">Teléfono</label>
+                  <input
+                    id="portal-identificador"
+                    className="input"
+                    value={identificador}
+                    onChange={(e) => setIdentificador(e.target.value)}
+                    placeholder="Ej: 0981123456"
+                    required
+                  />
+                </div>
+
+                <div className="field">
+                  <label htmlFor="portal-clave">PIN (4 a 6 dígitos)</label>
                   <input
                     id="portal-clave"
                     type="password"
@@ -300,31 +263,28 @@ export default function App() {
                 )}
 
                 <button type="submit" className="btn btn-primary" disabled={loading}>
-                  {loading
-                    ? 'Procesando...'
-                    : accion === 'registro' && modo === 'cliente'
-                      ? 'Crear mi cuenta'
-                      : 'Ingresar'}
+                  {loading ? 'Procesando...' : 'Crear mi cuenta'}
                 </button>
 
-                {modo === 'cliente' && (
-                  <button
-                    type="button"
-                    className="btn btn-ghost"
-                    onClick={() => setAccion(accion === 'login' ? 'registro' : 'login')}
-                  >
-                    {accion === 'login' ? (
-                      <span>
-                        ¿No tienes cuenta?{' '}
-                        <span style={{ color: 'var(--club-primary)', textDecoration: 'underline' }}>
-                          Créala aquí
-                        </span>
-                      </span>
-                    ) : (
-                      'Ya tengo cuenta'
-                    )}
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="btn btn-ghost"
+                  onClick={() => {
+                    setAccesoAbierto(false);
+                    setContactoAbierto(true);
+                    setContactoEnviado(false);
+                    window.setTimeout(() => {
+                      contactoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 50);
+                  }}
+                >
+                  <span>
+                    ¿Tienes un comercio?{' '}
+                    <span style={{ color: 'var(--club-primary)', textDecoration: 'underline' }}>
+                      Contáctanos
+                    </span>
+                  </span>
+                </button>
               </form>
             </div>
           ) : (
@@ -467,7 +427,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="footer">
+      <footer className="footer" ref={contactoRef}>
         <div className="club-container">
           {contactoAbierto && (
             <div className="form-card" style={{ marginBottom: 24, maxWidth: 520 }}>
