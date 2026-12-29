@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Crown, Store, User, X } from 'lucide-react';
+import { Award, Check, Crown, QrCode, Smartphone, Store, User, X } from 'lucide-react';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'https://membresias-production.up.railway.app').replace(/\/$/, '');
 const COMERCIO_URL = import.meta.env.VITE_COMERCIO_URL || 'https://membresias-comercio.vercel.app';
@@ -115,6 +115,9 @@ export default function App() {
       <main className="club-container">
         <section id="inicio" className="hero">
           <div className="hero-copy">
+            <div className="hero-eyebrow">
+              <QrCode size={14} /> Fidelización digital sin apps
+            </div>
             <h1>
               Tu tarjeta de sellos,
               <br />
@@ -294,38 +297,45 @@ export default function App() {
               </form>
             </div>
           ) : (
-            <div className="preview-card" aria-hidden="true">
-              <div className="preview-card-top">
-                <div>
-                  <div style={{ fontSize: '0.78rem', opacity: 0.78 }}>Tarjeta digital</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 700 }}>EL CLUB</div>
+            <div className="showcase-wrap" aria-hidden="true">
+              <div className="loyalty-card">
+                <div className="loyalty-card-top">
+                  <div>
+                    <div style={{ fontSize: '0.78rem', opacity: 0.78 }}>Tarjeta digital</div>
+                    <div style={{ fontSize: '1.2rem', fontWeight: 800 }}>EL CLUB</div>
+                  </div>
+                  <span
+                    style={{
+                      fontSize: '0.78rem',
+                      fontWeight: 700,
+                      background: 'rgba(255,255,255,0.14)',
+                      padding: '4px 10px',
+                      borderRadius: 999,
+                    }}
+                  >
+                    7 / 10 sellos
+                  </span>
                 </div>
-                <span
-                  style={{
-                    fontSize: '0.78rem',
-                    fontWeight: 700,
-                    background: 'rgba(255,255,255,0.14)',
-                    padding: '4px 10px',
-                    borderRadius: 999,
-                  }}
-                >
-                  7 / 10 sellos
-                </span>
+
+                <div className="loyalty-stamps">
+                  {Array.from({ length: 10 }, (_, idx) => {
+                    const filled = idx < 7;
+                    return (
+                      <div key={idx} className={`stamp-dot ${filled ? 'filled' : ''}`}>
+                        {filled ? <Check size={16} /> : idx + 1}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div style={{ fontSize: '0.88rem', opacity: 0.9 }}>
+                  Te faltan 3 sellos para canjear tu premio.
+                </div>
               </div>
 
-              <div className="preview-stamps">
-                {Array.from({ length: 10 }, (_, idx) => {
-                  const filled = idx < 7;
-                  return (
-                    <div key={idx} className={`stamp-dot ${filled ? 'filled' : ''}`}>
-                      {filled ? <Check size={16} /> : idx + 1}
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div style={{ fontSize: '0.88rem', opacity: 0.88 }}>
-                Te faltan 3 sellos para canjear tu premio.
+              <div className="showcase-footer">
+                <span>100% web desde tu navegador</span>
+                <strong style={{ color: 'var(--club-primary)' }}>Sin descargas</strong>
               </div>
             </div>
           )}
@@ -338,19 +348,68 @@ export default function App() {
           </div>
           <div className="steps-grid">
             <div className="step-card">
-              <span className="step-number">1</span>
+              <div className="step-top">
+                <span className="step-number">1</span>
+                <Smartphone size={20} color="#174D3D" />
+              </div>
               <h3>Crea tu cuenta</h3>
               <p>Solo necesitas tu número de teléfono y un PIN.</p>
             </div>
             <div className="step-card">
-              <span className="step-number">2</span>
+              <div className="step-top">
+                <span className="step-number">2</span>
+                <QrCode size={20} color="#174D3D" />
+              </div>
               <h3>Muestra tu QR</h3>
               <p>Preséntalo en caja y suma un sello al instante con cada compra.</p>
             </div>
             <div className="step-card">
-              <span className="step-number">3</span>
+              <div className="step-top">
+                <span className="step-number">3</span>
+                <Award size={20} color="#174D3D" />
+              </div>
               <h3>Canjea tu premio</h3>
               <p>Completa tu tarjeta y recibe tu premio en el mismo local.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section">
+          <div className="dual-grid">
+            <div className="dual-card">
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Para clientes</h3>
+              <p style={{ color: 'var(--club-muted)', fontSize: '0.94rem', marginTop: 4 }}>
+                Todas tus tarjetas de fidelidad en un solo lugar.
+              </p>
+              <ul>
+                <li>
+                  <Check size={16} color="#174D3D" /> Sin instalar aplicaciones
+                </li>
+                <li>
+                  <Check size={16} color="#174D3D" /> Una sola cuenta para varios comercios
+                </li>
+                <li>
+                  <Check size={16} color="#174D3D" /> Totalmente gratis
+                </li>
+              </ul>
+            </div>
+
+            <div className="dual-card dark">
+              <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>Para comercios</h3>
+              <p style={{ opacity: 0.85, fontSize: '0.94rem', marginTop: 4 }}>
+                Fideliza a tus clientes y haz que vuelvan más seguido.
+              </p>
+              <ul>
+                <li>
+                  <Check size={16} color="#34D399" /> Acredita sellos escaneando QR en segundos
+                </li>
+                <li>
+                  <Check size={16} color="#34D399" /> Personaliza tu tarjeta y tus premios
+                </li>
+                <li>
+                  <Check size={16} color="#34D399" /> Control total de clientes y movimientos
+                </li>
+              </ul>
             </div>
           </div>
         </section>

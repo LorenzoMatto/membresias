@@ -1,6 +1,6 @@
 :root {
   --club-primary: #174d3d;
-  --club-primary-hover: #123e31;
+  --club-primary-dark: #0f362b;
   --club-secondary: #34d399;
   --club-bg: #f5faf7;
   --club-surface: #ffffff;
@@ -28,7 +28,7 @@ body {
 }
 
 .club-container {
-  width: min(1120px, 100% - 32px);
+  width: min(1140px, 100% - 32px);
   margin: 0 auto;
 }
 
@@ -37,8 +37,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(245, 250, 247, 0.92);
-  backdrop-filter: blur(8px);
+  background: rgba(245, 250, 247, 0.9);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--club-border);
 }
 
@@ -46,7 +46,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 68px;
+  min-height: 70px;
   gap: 16px;
   flex-wrap: wrap;
   padding: 8px 0;
@@ -58,7 +58,7 @@ body {
   gap: 10px;
   font-weight: 800;
   font-size: 1.15rem;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   color: var(--club-primary);
   text-decoration: none;
 }
@@ -76,7 +76,7 @@ body {
 .club-nav-links {
   display: none;
   align-items: center;
-  gap: 24px;
+  gap: 28px;
 }
 
 .club-nav-links a {
@@ -121,7 +121,7 @@ body {
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--club-primary-hover);
+  background: var(--club-primary-dark);
 }
 
 .btn-primary:disabled {
@@ -153,25 +153,39 @@ body {
 .hero {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 32px;
-  padding: 32px 0 44px;
+  gap: 36px;
+  padding: 36px 0 52px;
   align-items: center;
 }
 
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e6f4ed;
+  border: 1px solid var(--club-border);
+  color: var(--club-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
 .hero-copy h1 {
-  font-size: clamp(2rem, 4.5vw, 3.1rem);
+  font-size: clamp(2.1rem, 4.8vw, 3.35rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--club-text);
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .hero-copy p {
   color: var(--club-muted);
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   max-width: 44ch;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .hero-actions {
@@ -181,23 +195,29 @@ body {
   flex-wrap: wrap;
 }
 
-/* Visual Preview Card */
-.preview-card {
+/* Loyalty Card Showcase */
+.showcase-wrap {
+  background: var(--club-surface);
+  border: 1px solid var(--club-border);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.loyalty-card {
   background: var(--club-primary);
   color: var(--club-surface);
-  border-radius: 18px;
-  padding: 28px;
-  border: 1px solid #123e31;
+  border-radius: 16px;
+  padding: 24px;
 }
 
-.preview-card-top {
+.loyalty-card-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 
-.preview-stamps {
+.loyalty-stamps {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 10px;
@@ -221,11 +241,22 @@ body {
   border-color: var(--club-secondary);
 }
 
+.showcase-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: 14px;
+  border-top: 1px solid var(--club-border);
+  font-size: 0.86rem;
+  color: var(--club-muted);
+}
+
 /* Form Card */
 .form-card {
   background: var(--club-surface);
   border: 1px solid var(--club-border);
-  border-radius: 16px;
+  border-radius: 18px;
   padding: 24px;
 }
 
@@ -293,7 +324,7 @@ body {
 
 /* Sections */
 .section {
-  padding: 48px 0;
+  padding: 52px 0;
   border-top: 1px solid var(--club-border);
 }
 
@@ -302,7 +333,7 @@ body {
 }
 
 .section-title {
-  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-size: clamp(1.45rem, 3vw, 1.95rem);
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--club-text);
@@ -323,33 +354,71 @@ body {
 .step-card {
   background: var(--club-surface);
   border: 1px solid var(--club-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .step-number {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 999px;
-  background: var(--club-bg);
-  border: 1px solid var(--club-border);
-  color: var(--club-primary);
-  font-weight: 800;
-  font-size: 0.95rem;
+  background: var(--club-primary);
+  color: var(--club-surface);
+  font-weight: 700;
+  font-size: 0.9rem;
   display: grid;
   place-items: center;
 }
 
 .step-card h3 {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   font-weight: 700;
 }
 
 .step-card p {
   color: var(--club-muted);
+  font-size: 0.94rem;
+}
+
+.dual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.dual-card {
+  background: var(--club-surface);
+  border: 1px solid var(--club-border);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.dual-card.dark {
+  background: var(--club-primary);
+  color: var(--club-surface);
+  border-color: var(--club-primary);
+}
+
+.dual-card ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.dual-card li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 0.94rem;
 }
 
@@ -359,8 +428,8 @@ body {
   grid-template-columns: 1fr;
   background: var(--club-surface);
   border: 1px solid var(--club-border);
-  border-radius: 14px;
-  padding: 0 20px;
+  border-radius: 16px;
+  padding: 0 22px;
 }
 
 .faq-item {
@@ -450,11 +519,16 @@ body {
   .hero {
     grid-template-columns: 1.05fr 0.95fr;
     gap: 48px;
-    padding: 56px 0 64px;
+    padding: 56px 0 68px;
   }
 
   .steps-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .dual-grid {
+    grid-template-columns: 1fr 1fr;
     gap: 24px;
   }
 
