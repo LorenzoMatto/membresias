@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Award, Check, Crown, QrCode, Smartphone, Store, User, X } from 'lucide-react';
+import { Award, Check, ChevronDown, Crown, QrCode, Smartphone, Store, User, X } from 'lucide-react';
 
 const API_URL = (import.meta.env.VITE_API_URL || 'https://membresias-production.up.railway.app').replace(/\/$/, '');
 const COMERCIO_URL = import.meta.env.VITE_COMERCIO_URL || 'https://membresias-comercio.vercel.app';
@@ -15,6 +15,7 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [accesoAbierto, setAccesoAbierto] = useState(false);
+  const [menuIngresar, setMenuIngresar] = useState(false);
   const accesoRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -101,13 +102,69 @@ export default function App() {
             <a href="#faq">Preguntas frecuentes</a>
           </nav>
 
-          <div className="club-nav-actions">
-            <a href="https://elclub-comercio.vercel.app/" className="btn btn-outline">
-              Ingresar Comercio
-            </a>
-            <a href="https://elclub-usuario.vercel.app/" className="btn btn-outline">
-              Ingresar usuario
-            </a>
+          <div className="club-nav-actions" style={{ position: 'relative' }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              aria-expanded={menuIngresar}
+              aria-haspopup="menu"
+              onClick={() => setMenuIngresar((v) => !v)}
+            >
+              Ingresar <ChevronDown size={16} />
+            </button>
+
+            {menuIngresar && (
+              <div
+                role="menu"
+                style={{
+                  position: 'absolute',
+                  top: 'calc(100% + 8px)',
+                  right: 0,
+                  minWidth: 210,
+                  background: 'var(--club-surface)',
+                  border: '1px solid var(--club-border)',
+                  borderRadius: 12,
+                  padding: 6,
+                  display: 'grid',
+                  gap: 4,
+                  zIndex: 50,
+                }}
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="btn btn-ghost"
+                  style={{ justifyContent: 'flex-start', width: '100%' }}
+                  onClick={() => {
+                    setModo('cliente');
+                    setAccion('registro');
+                    setAccesoAbierto(true);
+                    setError(null);
+                    setMenuIngresar(false);
+                  }}
+                >
+                  Crear cuenta
+                </button>
+                <a
+                  href="https://elclub-comercio.vercel.app/"
+                  role="menuitem"
+                  className="btn btn-ghost"
+                  style={{ justifyContent: 'flex-start', width: '100%' }}
+                  onClick={() => setMenuIngresar(false)}
+                >
+                  Soy Comercio
+                </a>
+                <a
+                  href="https://elclub-usuario.vercel.app/"
+                  role="menuitem"
+                  className="btn btn-ghost"
+                  style={{ justifyContent: 'flex-start', width: '100%' }}
+                  onClick={() => setMenuIngresar(false)}
+                >
+                  Soy Usuario
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </header>

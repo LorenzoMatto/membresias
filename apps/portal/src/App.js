@@ -1,6 +1,6 @@
 import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
 import { useEffect, useRef, useState } from 'react';
-import { Award, Check, Crown, QrCode, Smartphone, Store, User, X } from 'lucide-react';
+import { Award, Check, ChevronDown, Crown, QrCode, Smartphone, Store, User, X } from 'lucide-react';
 const API_URL = (import.meta.env.VITE_API_URL || 'https://membresias-production.up.railway.app').replace(/\/$/, '');
 const COMERCIO_URL = import.meta.env.VITE_COMERCIO_URL || 'https://membresias-comercio.vercel.app';
 const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || 'https://membresias-admin.vercel.app';
@@ -14,6 +14,7 @@ export default function App() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [accesoAbierto, setAccesoAbierto] = useState(false);
+    const [menuIngresar, setMenuIngresar] = useState(false);
     const accesoRef = useRef(null);
     useEffect(() => {
         if (accesoAbierto && window.innerWidth < 768) {
@@ -84,7 +85,25 @@ export default function App() {
             setLoading(false);
         }
     }
-    return (_jsxs("div", { children: [_jsx("header", { className: "club-header", children: _jsxs("div", { className: "club-container club-nav", children: [_jsxs("a", { href: "#inicio", className: "club-brand", children: [_jsx("span", { className: "club-brand-badge", children: _jsx(Crown, { size: 18 }) }), _jsx("span", { children: "EL CLUB" })] }), _jsxs("nav", { className: "club-nav-links", "aria-label": "Navegaci\u00F3n principal", children: [_jsx("a", { href: "#como-funciona", children: "C\u00F3mo funciona" }), _jsx("a", { href: "#faq", children: "Preguntas frecuentes" })] }), _jsxs("div", { className: "club-nav-actions", children: [_jsx("a", { href: "https://elclub-comercio.vercel.app/", className: "btn btn-outline", children: "Ingresar Comercio" }), _jsx("a", { href: "https://elclub-usuario.vercel.app/", className: "btn btn-outline", children: "Ingresar usuario" })] })] }) }), _jsxs("main", { className: "club-container", children: [_jsxs("section", { id: "inicio", className: "hero", children: [_jsxs("div", { className: "hero-copy", children: [_jsxs("div", { className: "hero-eyebrow", children: [_jsx(QrCode, { size: 14 }), " Fidelizaci\u00F3n digital sin apps"] }), _jsxs("h1", { children: ["Tu tarjeta de sellos,", _jsx("br", {}), "en el celular"] }), _jsx("p", { style: { marginBottom: 0 }, children: "Junta sellos en tus comercios favoritos y gana premios, sin descargar nada." })] }), accesoAbierto ? (_jsxs("div", { id: "acceso-central", ref: accesoRef, className: "form-card", children: [_jsxs("div", { style: {
+    return (_jsxs("div", { children: [_jsx("header", { className: "club-header", children: _jsxs("div", { className: "club-container club-nav", children: [_jsxs("a", { href: "#inicio", className: "club-brand", children: [_jsx("span", { className: "club-brand-badge", children: _jsx(Crown, { size: 18 }) }), _jsx("span", { children: "EL CLUB" })] }), _jsxs("nav", { className: "club-nav-links", "aria-label": "Navegaci\u00F3n principal", children: [_jsx("a", { href: "#como-funciona", children: "C\u00F3mo funciona" }), _jsx("a", { href: "#faq", children: "Preguntas frecuentes" })] }), _jsxs("div", { className: "club-nav-actions", style: { position: 'relative' }, children: [_jsxs("button", { type: "button", className: "btn btn-primary", "aria-expanded": menuIngresar, "aria-haspopup": "menu", onClick: () => setMenuIngresar((v) => !v), children: ["Ingresar ", _jsx(ChevronDown, { size: 16 })] }), menuIngresar && (_jsxs("div", { role: "menu", style: {
+                                        position: 'absolute',
+                                        top: 'calc(100% + 8px)',
+                                        right: 0,
+                                        minWidth: 210,
+                                        background: 'var(--club-surface)',
+                                        border: '1px solid var(--club-border)',
+                                        borderRadius: 12,
+                                        padding: 6,
+                                        display: 'grid',
+                                        gap: 4,
+                                        zIndex: 50,
+                                    }, children: [_jsx("button", { type: "button", role: "menuitem", className: "btn btn-ghost", style: { justifyContent: 'flex-start', width: '100%' }, onClick: () => {
+                                                setModo('cliente');
+                                                setAccion('registro');
+                                                setAccesoAbierto(true);
+                                                setError(null);
+                                                setMenuIngresar(false);
+                                            }, children: "Crear cuenta" }), _jsx("a", { href: "https://elclub-comercio.vercel.app/", role: "menuitem", className: "btn btn-ghost", style: { justifyContent: 'flex-start', width: '100%' }, onClick: () => setMenuIngresar(false), children: "Soy Comercio" }), _jsx("a", { href: "https://elclub-usuario.vercel.app/", role: "menuitem", className: "btn btn-ghost", style: { justifyContent: 'flex-start', width: '100%' }, onClick: () => setMenuIngresar(false), children: "Soy Usuario" })] }))] })] }) }), _jsxs("main", { className: "club-container", children: [_jsxs("section", { id: "inicio", className: "hero", children: [_jsxs("div", { className: "hero-copy", children: [_jsxs("div", { className: "hero-eyebrow", children: [_jsx(QrCode, { size: 14 }), " Fidelizaci\u00F3n digital sin apps"] }), _jsxs("h1", { children: ["Tu tarjeta de sellos,", _jsx("br", {}), "en el celular"] }), _jsx("p", { style: { marginBottom: 0 }, children: "Junta sellos en tus comercios favoritos y gana premios, sin descargar nada." })] }), accesoAbierto ? (_jsxs("div", { id: "acceso-central", ref: accesoRef, className: "form-card", children: [_jsxs("div", { style: {
                                             display: 'flex',
                                             justifyContent: 'space-between',
                                             alignItems: 'center',
