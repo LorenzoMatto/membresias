@@ -123,35 +123,9 @@ export default function App() {
               <br />
               en el celular
             </h1>
-            <p>Junta sellos en tus comercios favoritos y gana premios, sin descargar nada.</p>
-            <div className="hero-actions">
-              <button
-                type="button"
-                className="btn btn-primary"
-                onClick={() => {
-                  setModo('cliente');
-                  setAccion('registro');
-                  setAccesoAbierto(true);
-                  setError(null);
-                }}
-              >
-                Crear mi cuenta
-              </button>
-              {!accesoAbierto && (
-                <button
-                  type="button"
-                  className="btn btn-ghost"
-                  onClick={() => {
-                    setModo('cliente');
-                    setAccion('login');
-                    setAccesoAbierto(true);
-                    setError(null);
-                  }}
-                >
-                  Ya tengo cuenta
-                </button>
-              )}
-            </div>
+            <p style={{ marginBottom: 0 }}>
+              Junta sellos en tus comercios favoritos y gana premios, sin descargar nada.
+            </p>
           </div>
 
           {accesoAbierto ? (

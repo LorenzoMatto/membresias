@@ -511,6 +511,29 @@ body {
   text-decoration: underline;
 }
 
+@media (max-width: 480px) {
+  .club-nav-actions {
+    width: 100%;
+  }
+
+  .club-nav-actions .btn {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.84rem;
+  }
+
+  .loyalty-stamps {
+    gap: 6px;
+  }
+
+  .showcase-wrap,
+  .loyalty-card,
+  .dual-card,
+  .step-card {
+    padding: 18px;
+  }
+}
+
 @media (min-width: 768px) {
   .club-nav-links {
     display: flex;
