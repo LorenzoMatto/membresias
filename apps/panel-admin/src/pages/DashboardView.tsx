@@ -51,31 +51,41 @@ interface SolicitudItem {
   createdAt: string;
 }
 
+let cachedDash: AdminDashboardResponse | null = null;
+let cachedSolicitudes: SolicitudItem[] | null = null;
+
 export function DashboardView() {
-  const [data, setData] = useState<AdminDashboardResponse | null>(null);
-  const [solicitudes, setSolicitudes] = useState<SolicitudItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<AdminDashboardResponse | null>(cachedDash);
+  const [solicitudes, setSolicitudes] = useState<SolicitudItem[]>(cachedSolicitudes ?? []);
+  const [loading, setLoading] = useState(!cachedDash);
   const [error, setError] = useState<string | null>(null);
 
-  const cargar = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const cargar = useCallback(async (silent = false) => {
+    if (!silent && !cachedDash) setLoading(true);
+    if (!silent) setError(null);
     try {
       const [dash, sol] = await Promise.all([
         apiRequest<AdminDashboardResponse>('/admin/dashboard'),
         apiRequest<{ solicitudes: SolicitudItem[] }>('/admin/solicitudes-plan'),
       ]);
+      const pendientes = sol.solicitudes.filter((s) => s.estado === 'PENDIENTE');
+      cachedDash = dash;
+      cachedSolicitudes = pendientes;
       setData(dash);
-      setSolicitudes(sol.solicitudes.filter((s) => s.estado === 'PENDIENTE'));
+      setSolicitudes(pendientes);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Error al cargar métricas');
+      if (!silent) setError(err instanceof Error ? err.message : 'Error al cargar métricas');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void cargar();
+    void cargar(Boolean(cachedDash));
+    const timer = window.setInterval(() => {
+      void cargar(true);
+    }, 2000);
+    return () => window.clearInterval(timer);
   }, [cargar]);
 
   if (loading) {

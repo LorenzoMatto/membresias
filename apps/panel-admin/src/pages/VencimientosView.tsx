@@ -27,26 +27,36 @@ interface PagoItem {
   estado: 'PAGADO' | 'PENDIENTE' | 'ANULADO';
 }
 
+let cachedVencimientos: {
+  proximosVencer: VencimientoItem[];
+  vencidas: VencimientoItem[];
+  pagosPendientes: PagoItem[];
+} | null = null;
+
 export function VencimientosView() {
   const navigate = useNavigate();
-  const [proximosVencer, setProximosVencer] = useState<VencimientoItem[]>([]);
-  const [vencidas, setVencidas] = useState<VencimientoItem[]>([]);
-  const [pagosPendientes, setPagosPendientes] = useState<PagoItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [proximosVencer, setProximosVencer] = useState<VencimientoItem[]>(cachedVencimientos?.proximosVencer ?? []);
+  const [vencidas, setVencidas] = useState<VencimientoItem[]>(cachedVencimientos?.vencidas ?? []);
+  const [pagosPendientes, setPagosPendientes] = useState<PagoItem[]>(cachedVencimientos?.pagosPendientes ?? []);
+  const [loading, setLoading] = useState(!cachedVencimientos);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   const cargar = useCallback(async () => {
-    setLoading(true);
+    if (!cachedVencimientos) setLoading(true);
     try {
       const res = await apiRequest<{
         pagos: PagoItem[];
         proximosVencer: VencimientoItem[];
         vencidas: VencimientoItem[];
       }>('/admin/pagos');
-      setProximosVencer(res.proximosVencer ?? []);
-      setVencidas(res.vencidas ?? []);
-      setPagosPendientes((res.pagos ?? []).filter((p) => p.estado === 'PENDIENTE'));
+      const prox = res.proximosVencer ?? [];
+      const venc = res.vencidas ?? [];
+      const pend = (res.pagos ?? []).filter((p) => p.estado === 'PENDIENTE');
+      cachedVencimientos = { proximosVencer: prox, vencidas: venc, pagosPendientes: pend };
+      setProximosVencer(prox);
+      setVencidas(venc);
+      setPagosPendientes(pend);
     } catch (e) {
       setErr(e instanceof Error ? e.message : 'No se pudieron cargar los vencimientos');
     } finally {

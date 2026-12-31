@@ -50,26 +50,29 @@ export interface ComercioDashboardData {
   }>;
 }
 
+let cachedComercioDash: ComercioDashboardData | null = null;
+
 export function DashboardView() {
-  const [data, setData] = useState<ComercioDashboardData | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<ComercioDashboardData | null>(cachedComercioDash);
+  const [loading, setLoading] = useState(!cachedComercioDash);
   const [error, setError] = useState<string | null>(null);
 
-  const cargar = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const cargar = useCallback(async (silent = false) => {
+    if (!silent && !cachedComercioDash) setLoading(true);
+    if (!silent) setError(null);
     try {
       const res = await apiRequest<ComercioDashboardData>('/comercio/dashboard');
+      cachedComercioDash = res;
       setData(res);
     } catch {
-      setError('No se pudieron cargar los datos. Intenta de nuevo');
+      if (!silent) setError('No se pudieron cargar los datos. Intenta de nuevo');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    void cargar();
+    void cargar(Boolean(cachedComercioDash));
   }, [cargar]);
 
   if (loading) {

@@ -112,14 +112,18 @@ function badgeClass(estado: EstadoComercio): string {
   }
 }
 
+let cachedComercios: ComercioRow[] | null = null;
+let cachedPlanes: PlanItem[] | null = null;
+let cachedMetodos: Array<{ codigo: string; nombre: string }> | null = null;
+
 export function ComerciosView() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [comercios, setComercios] = useState<ComercioRow[]>([]);
-  const [planes, setPlanes] = useState<PlanItem[]>([]);
-  const [metodosPago, setMetodosPago] = useState<Array<{ codigo: string; nombre: string }>>([]);
+  const [comercios, setComercios] = useState<ComercioRow[]>(cachedComercios ?? []);
+  const [planes, setPlanes] = useState<PlanItem[]>(cachedPlanes ?? []);
+  const [metodosPago, setMetodosPago] = useState<Array<{ codigo: string; nombre: string }>>(cachedMetodos ?? []);
   const [estadoFiltro, setEstadoFiltro] = useState('TODOS');
   const [q, setQ] = useState('');
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!cachedComercios);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -172,7 +176,7 @@ export function ComerciosView() {
   const [copiedPass, setCopiedPass] = useState(false);
 
   const cargarListado = useCallback(async () => {
-    setLoading(true);
+    if (!cachedComercios) setLoading(true);
     try {
       const params = new URLSearchParams();
       if (estadoFiltro !== 'TODOS') params.set('estado', estadoFiltro);
@@ -185,9 +189,15 @@ export function ComerciosView() {
           '/admin/metodos-pago',
         ),
       ]);
+      const activos = mRes.metodosPago.filter((m) => m.activo);
+      if (estadoFiltro === 'TODOS' && !q.trim()) {
+        cachedComercios = cRes.comercios;
+        cachedPlanes = pRes.planes;
+        cachedMetodos = activos;
+      }
       setComercios(cRes.comercios);
       setPlanes(pRes.planes);
-      setMetodosPago(mRes.metodosPago.filter((m) => m.activo));
+      setMetodosPago(activos);
     } finally {
       setLoading(false);
     }

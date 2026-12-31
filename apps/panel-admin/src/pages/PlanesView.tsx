@@ -36,7 +36,6 @@ export function PlanesView() {
   const [estado, setEstado] = useState<'activo' | 'inactivo'>('activo');
 
   const cargar = useCallback(async () => {
-    setLoading(true);
     try {
       const res = await apiRequest<{ planes: PlanItem[] }>('/admin/planes');
       setPlanes(res.planes);

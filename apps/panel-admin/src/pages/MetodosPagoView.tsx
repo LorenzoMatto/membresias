@@ -17,7 +17,6 @@ export function MetodosPagoView() {
   const [err, setErr] = useState<string | null>(null);
 
   const cargar = useCallback(async () => {
-    setLoading(true);
     try {
       const res = await apiRequest<{ metodosPago: MetodoPagoItem[] }>('/admin/metodos-pago');
       setMetodos(res.metodosPago ?? []);
