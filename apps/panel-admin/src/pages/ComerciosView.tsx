@@ -844,23 +844,22 @@ export function ComerciosView() {
                 <Edit3 size={15} /> Editar datos
               </button>
 
-              {(detalle.comercio.estado === 'PRUEBA_ACTIVA' ||
-                detalle.comercio.estado === 'PRUEBA_VENCIDA' ||
-                detalle.comercio.estado === 'SUSPENDIDO') && (
-                <button
-                  type="button"
-                  className="btn btn-success btn-sm"
-                  onClick={() => {
-                    const defaultPlan = detalle.comercio.planId ?? planes[0]?.id ?? '';
-                    setConvPlanId(defaultPlan);
-                    const found = planes.find((p) => p.id === defaultPlan);
-                    setConvImporte(found?.precioMensual ?? '150000');
-                    setMostrarConversion((v) => !v);
-                  }}
-                >
-                  <CreditCard size={15} /> Convertir a suscripción
-                </button>
-              )}
+              <button
+                type="button"
+                className="btn btn-success btn-sm"
+                onClick={() => {
+                  const defaultPlan = detalle.comercio.planId ?? planes[0]?.id ?? '';
+                  setConvPlanId(defaultPlan);
+                  const found = planes.find((p) => p.id === defaultPlan);
+                  setConvImporte(found?.precioMensual ?? '150000');
+                  setMostrarConversion((v) => !v);
+                }}
+              >
+                <CreditCard size={15} />{' '}
+                {detalle.comercio.estado === 'CLIENTE_ACTIVO'
+                  ? 'Cambiar / Renovar plan'
+                  : 'Convertir a suscripción'}
+              </button>
 
               {detalle.comercio.estado !== 'SUSPENDIDO' ? (
                 <button
