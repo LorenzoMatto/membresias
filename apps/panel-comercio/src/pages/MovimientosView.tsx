@@ -21,16 +21,21 @@ interface CanjeItem {
   descripcionRecompensa: string;
 }
 
+let cachedMovimientos: Movimiento[] | null = null;
+let cachedCanjes: CanjeItem[] | null = null;
+
 export function MovimientosView() {
   const [tab, setTab] = useState<'todos' | 'canjes'>('todos');
   const [tipoFiltro, setTipoFiltro] = useState<'TODOS' | 'SELLO' | 'CANJE'>('TODOS');
   const [q, setQ] = useState('');
-  const [movimientos, setMovimientos] = useState<Movimiento[]>([]);
-  const [canjes, setCanjes] = useState<CanjeItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [movimientos, setMovimientos] = useState<Movimiento[]>(cachedMovimientos ?? []);
+  const [canjes, setCanjes] = useState<CanjeItem[]>(cachedCanjes ?? []);
+  const [loading, setLoading] = useState(!cachedMovimientos);
 
   const cargar = useCallback(async () => {
-    setLoading(true);
+    if ((tab === 'todos' && !cachedMovimientos) || (tab === 'canjes' && !cachedCanjes)) {
+      setLoading(true);
+    }
     try {
       if (tab === 'todos') {
         const params = new URLSearchParams();
@@ -39,9 +44,11 @@ export function MovimientosView() {
         const res = await apiRequest<{ movimientos: Movimiento[] }>(
           `/comercio/movimientos?${params.toString()}`,
         );
+        if (tipoFiltro === 'TODOS' && !q.trim()) cachedMovimientos = res.movimientos;
         setMovimientos(res.movimientos);
       } else {
         const res = await apiRequest<{ canjes: CanjeItem[] }>('/comercio/canjes');
+        cachedCanjes = res.canjes;
         setCanjes(res.canjes);
       }
     } finally {

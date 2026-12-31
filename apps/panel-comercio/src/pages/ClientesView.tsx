@@ -46,12 +46,14 @@ interface TarjetaDetalle {
   }>;
 }
 
+let cachedClientes: ClienteItem[] | null = null;
+
 export function ClientesView() {
   const [query, setQuery] = useState('');
-  const [clientes, setClientes] = useState<ClienteItem[]>([]);
+  const [clientes, setClientes] = useState<ClienteItem[]>(cachedClientes ?? []);
   const [ofrecerRegistro, setOfrecerRegistro] = useState(false);
   const [mensajeVacio, setMensajeVacio] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!cachedClientes);
 
   const [nuevoNombre, setNuevoNombre] = useState('');
   const [nuevoTelefono, setNuevoTelefono] = useState('');

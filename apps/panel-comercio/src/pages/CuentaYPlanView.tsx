@@ -30,17 +30,20 @@ interface PlanesComercioResponse {
   }>;
 }
 
+let cachedPlanesComercio: PlanesComercioResponse | null = null;
+
 export function CuentaYPlanView({ esAdmin }: { esAdmin: boolean }) {
-  const [planesData, setPlanesData] = useState<PlanesComercioResponse | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [planesData, setPlanesData] = useState<PlanesComercioResponse | null>(cachedPlanesComercio);
+  const [loading, setLoading] = useState(!cachedPlanesComercio);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [periodoVista, setPeriodoVista] = useState<'MENSUAL' | 'ANUAL'>('MENSUAL');
 
   const cargar = useCallback(async () => {
-    setLoading(true);
+    if (!cachedPlanesComercio) setLoading(true);
     try {
       const pRes = await apiRequest<PlanesComercioResponse>('/comercio/planes');
+      cachedPlanesComercio = pRes;
       setPlanesData(pRes);
     } finally {
       setLoading(false);

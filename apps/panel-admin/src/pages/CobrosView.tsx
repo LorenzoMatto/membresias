@@ -50,12 +50,19 @@ interface PlanLite {
   precioMensual: string;
 }
 
+let cachedCobros: {
+  pagados: PagoRow[];
+  metodos: MetodoPagoItem[];
+  comercios: ComercioLite[];
+  planes: PlanLite[];
+} | null = null;
+
 export function CobrosView() {
-  const [pagados, setPagados] = useState<PagoRow[]>([]);
-  const [metodos, setMetodos] = useState<MetodoPagoItem[]>([]);
-  const [comercios, setComercios] = useState<ComercioLite[]>([]);
-  const [planes, setPlanes] = useState<PlanLite[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [pagados, setPagados] = useState<PagoRow[]>(cachedCobros?.pagados ?? []);
+  const [metodos, setMetodos] = useState<MetodoPagoItem[]>(cachedCobros?.metodos ?? []);
+  const [comercios, setComercios] = useState<ComercioLite[]>(cachedCobros?.comercios ?? []);
+  const [planes, setPlanes] = useState<PlanLite[]>(cachedCobros?.planes ?? []);
+  const [loading, setLoading] = useState(!cachedCobros);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
